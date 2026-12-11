@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160f0c">
+<meta name="description" content="Live countdown to our Nikah on 29th April 2027.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Time Left For Our Nikah</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#160f0c;color:#fff0d2;font-family:Georgia,'Times New Roman',serif}
+body{display:flex;justify-content:center;align-items:flex-start}
+.app{width:min(100vw,560px);position:relative;line-height:1}
+.poster{width:100%;height:auto;display:block}
+.live-countdown{position:absolute;left:6%;right:6%;top:64.3%;height:10.5%;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:5px 3px;border:2px solid #d9ae62;border-radius:14px;background:linear-gradient(180deg,rgba(22,13,8,.98),rgba(43,25,13,.98));box-shadow:0 5px 20px #0009}
+.unit{text-align:center;border-right:1px solid #b38a4e;min-width:0}.unit:last-child{border:0}
+.value{font-size:clamp(20px,6.7vw,38px);font-weight:bold;color:#fff0d2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.label{font-size:clamp(8px,2.2vw,12px);letter-spacing:.06em;margin-top:6px;color:#e6c68d}
+.install{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:5;border:0;border-radius:30px;background:#e6c17e;color:#24170f;padding:12px 20px;font-weight:bold;box-shadow:0 4px 20px #0008}
+.install[hidden]{display:none}
+@media(min-width:561px){body{padding:20px 0}.app{border:1px solid #b88c4e;box-shadow:0 12px 50px #0009}}
+</style>
+</head>
+<body>
+<main class="app" aria-label="Nikah countdown">
+<img class="poster" src="wedding-poster.jpg" alt="Muslim bride and groom seen only from behind at a wedding, in ivory and gold outfits">
+<section class="live-countdown" aria-label="Live countdown to Nikah">
+ <div class="unit"><div class="value" id="days">---</div><div class="label">DAYS</div></div>
+ <div class="unit"><div class="value" id="hours">--</div><div class="label">HOURS</div></div>
+ <div class="unit"><div class="value" id="minutes">--</div><div class="label">MINUTES</div></div>
+ <div class="unit"><div class="value" id="seconds">--</div><div class="label">SECONDS</div></div>
+</section>
+</main>
+<button class="install" id="install" hidden>Install Nikah Countdown</button>
+<script>
+const target=new Date(2027,3,29,0,0,0,0).getTime(); // local midnight, 29 April 2027
+const el=id=>document.getElementById(id);
+function update(){
+ let left=target-Date.now();
+ if(left<=0){['days','hours','minutes','seconds'].forEach(id=>el(id).textContent='0');return;}
+ const d=Math.floor(left/86400000);left%=86400000;
+ const h=Math.floor(left/3600000);left%=3600000;
+ const m=Math.floor(left/60000);const s=Math.floor((left%60000)/1000);
+ el('days').textContent=d.toLocaleString();
+ el('hours').textContent=String(h).padStart(2,'0');
+ el('minutes').textContent=String(m).padStart(2,'0');
+ el('seconds').textContent=String(s).padStart(2,'0');
+}
+update();setInterval(update,1000);
+let deferred;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;el('install').hidden=false;});
+el('install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;el('install').hidden=true;});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+</body></html>
