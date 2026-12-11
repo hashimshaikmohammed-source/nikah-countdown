@@ -1,0 +1,12 @@
+{
+  "background_color": "#160f0c",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Our Nikah Countdown",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Nikah",
+  "start_url": "/",
+  "theme_color": "#160f0c",
+  "description": "Live countdown to our Nikah on 29 April 2027"
+}
