@@ -13,6 +13,18 @@
 body{display:flex;justify-content:center;align-items:flex-start}
 .app{width:min(100vw,560px);position:relative;line-height:1}
 .poster{width:100%;height:auto;display:block}
+ .couple-names {
+  position: absolute;
+  top: 28.2%;
+  left: 5%;
+  right: 5%;
+  text-align: center;
+  color: #ffe2a0;
+  font-size: clamp(15px, 4vw, 24px);
+  font-weight: bold;
+  text-shadow: 0 2px 8px #000;
+  z-index: 2;
+}
 .live-countdown{position:absolute;left:6%;right:6%;top:64.3%;height:10.5%;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:5px 3px;border:2px solid #d9ae62;border-radius:14px;background:linear-gradient(180deg,rgba(22,13,8,.98),rgba(43,25,13,.98));box-shadow:0 5px 20px #0009}
 .unit{text-align:center;border-right:1px solid #b38a4e;min-width:0}.unit:last-child{border:0}
 .value{font-size:clamp(20px,6.7vw,38px);font-weight:bold;color:#fff0d2;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -25,6 +37,7 @@ body{display:flex;justify-content:center;align-items:flex-start}
 <body>
 <main class="app" aria-label="Nikah countdown">
 <img class="poster" src="wedding-poster.jpg" alt="Muslim bride and groom seen only from behind at a wedding, in ivory and gold outfits">
+ <div class="couple-names">Hashim ❤️ Hayat</div>
 <section class="live-countdown" aria-label="Live countdown to Nikah">
  <div class="unit"><div class="value" id="days">---</div><div class="label">DAYS</div></div>
  <div class="unit"><div class="value" id="hours">--</div><div class="label">HOURS</div></div>
