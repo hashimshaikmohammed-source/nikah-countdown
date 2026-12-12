@@ -479,6 +479,53 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 }
 </style>
 
+<style id="matching-memory-countdown-design">
+.engaged-counter,.greeted-counter{
+ gap:clamp(22px,5vw,38px)!important;
+ padding:clamp(28px,7vw,46px) 16px!important;
+}
+.engaged-title,.greeted-title{
+ margin:0!important;
+ color:#f6d69a!important;
+ font-family:'Great Vibes',cursive!important;
+ font-size:clamp(48px,12vw,66px)!important;
+ text-shadow:0 1px 0 #fff0c7,0 2px 2px #6f461e,0 3px 4px #0009,0 0 8px #f8dca5,0 0 16px #c58b43!important;
+}
+.memory-countdown{
+ position:relative!important;left:auto!important;right:auto!important;top:auto!important;
+ width:100%!important;height:auto!important;min-height:clamp(126px,25vw,156px)!important;
+ margin:0!important;padding:12px 4px!important;
+ border:2px solid #d9ae62!important;border-radius:30px!important;
+ background:linear-gradient(180deg,rgba(22,13,8,.98),rgba(43,25,13,.98))!important;
+ box-shadow:0 0 10px #f4d28b99,0 0 26px #d99b3e88,0 7px 22px #000a!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:center!important;z-index:4!important;
+}
+.memory-countdown .unit{padding:8px 2px!important;border-right:2px solid #b38a4e!important}
+.memory-countdown .unit:last-child{border:0!important}
+.memory-countdown .value{font-size:clamp(25px,8vw,43px)!important;color:#fff0d2!important}
+.memory-countdown .label{font-size:clamp(9px,2.7vw,13px)!important;color:#e6c68d!important;letter-spacing:.06em!important}
+.engaged-counter .event-date,.greeted-counter .event-date{
+ display:block!important;width:min(90%,460px)!important;margin:0 auto!important;
+ padding:14px 12px!important;border:2px solid #d9ae62!important;border-radius:26px!important;
+ background:linear-gradient(180deg,#fff0c8,#e4b96d 48%,#f9e4ad)!important;
+ color:#38200e!important;font:bold clamp(19px,5.5vw,29px) Georgia,serif!important;
+ box-shadow:0 0 10px #fff0b0,0 0 22px #d99b43,0 4px 12px #0008!important;
+ text-shadow:0 1px 0 #fff4d4!important;letter-spacing:.02em!important;
+}
+.event-date sup{font-size:.55em}
+.memory-blessing{
+ position:relative;z-index:4;margin:0 auto!important;max-width:95%;
+ color:#2b170b;font:italic clamp(15px,4vw,21px)/1.45 Georgia,serif;
+ text-align:center;text-shadow:0 1px 0 #fff1d0,0 0 6px #fff0c2;
+}
+@media(max-width:380px){
+ .engaged-counter,.greeted-counter{gap:22px!important;padding:26px 12px!important}
+ .memory-countdown{min-height:112px!important;border-radius:23px!important}
+ .memory-countdown .value{font-size:clamp(22px,7.2vw,29px)!important}
+ .engaged-counter .event-date,.greeted-counter .event-date{width:94%!important;padding:12px 5px!important;font-size:clamp(17px,4.8vw,20px)!important}
+}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -501,29 +548,28 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 <section class="engaged-counter" aria-label="Engaged counter">
 <div class="ceremony-shine" aria-hidden="true"></div><div class="sparkle-layer section-sparkles" id="engaged-sparkles" aria-hidden="true"></div>
 <h2 class="engaged-title">Engaged</h2>
-<div class="event-date">15th August 2026</div>
-<div class="engaged-grid">
-<div class="engaged-unit"><div class="engaged-value" id="eng-years">0</div><div class="engaged-label">YEARS</div></div>
-<div class="engaged-unit"><div class="engaged-value" id="eng-months">0</div><div class="engaged-label">MONTHS</div></div>
-<div class="engaged-unit"><div class="engaged-value" id="eng-days">0</div><div class="engaged-label">DAYS</div></div>
-<div class="engaged-unit"><div class="engaged-value" id="eng-hours">00</div><div class="engaged-label">HOURS</div></div>
-<div class="engaged-unit"><div class="engaged-value" id="eng-minutes">00</div><div class="engaged-label">MINUTES</div></div>
-<div class="engaged-unit"><div class="engaged-value" id="eng-seconds">00</div><div class="engaged-label">SECONDS</div></div>
+<div class="live-countdown memory-countdown">
+<div class="unit"><div class="value" id="eng-days">0</div><div class="label">DAYS</div></div>
+<div class="unit"><div class="value" id="eng-hours">00</div><div class="label">HOURS</div></div>
+<div class="unit"><div class="value" id="eng-minutes">00</div><div class="label">MINUTES</div></div>
+<div class="unit"><div class="value" id="eng-seconds">00</div><div class="label">SECONDS</div></div>
 </div>
+<div class="event-date"><span class="date-icon">▦</span> 15<sup>th</sup> AUG 2026</div>
+<p class="memory-blessing">May Allah bless our journey with love, happiness and barakah. Ameen ♡</p>
 </section>
 
 <section class="greeted-counter" aria-label="First Greeted counter">
 <div class="ceremony-shine" aria-hidden="true"></div><div class="sparkle-layer section-sparkles" id="greeted-sparkles" aria-hidden="true"></div>
 <h2 class="greeted-title">First Greeted</h2>
-<div class="event-date">30th August 2026</div>
-<div class="greeted-grid">
-<div class="greeted-unit"><div class="greeted-value" id="greet-years">0</div><div class="greeted-label">YEARS</div></div>
-<div class="greeted-unit"><div class="greeted-value" id="greet-months">0</div><div class="greeted-label">MONTHS</div></div>
-<div class="greeted-unit"><div class="greeted-value" id="greet-days">0</div><div class="greeted-label">DAYS</div></div>
-<div class="greeted-unit"><div class="greeted-value" id="greet-hours">00</div><div class="greeted-label">HOURS</div></div>
-<div class="greeted-unit"><div class="greeted-value" id="greet-minutes">00</div><div class="greeted-label">MINUTES</div></div>
-<div class="greeted-unit"><div class="greeted-value" id="greet-seconds">00</div><div class="greeted-label">SECONDS</div></div>
-</div></section>
+<div class="live-countdown memory-countdown">
+<div class="unit"><div class="value" id="greet-days">0</div><div class="label">DAYS</div></div>
+<div class="unit"><div class="value" id="greet-hours">00</div><div class="label">HOURS</div></div>
+<div class="unit"><div class="value" id="greet-minutes">00</div><div class="label">MINUTES</div></div>
+<div class="unit"><div class="value" id="greet-seconds">00</div><div class="label">SECONDS</div></div>
+</div>
+<div class="event-date"><span class="date-icon">▦</span> 30<sup>th</sup> AUG 2026</div>
+<p class="memory-blessing">May Allah bless our journey with love, happiness and barakah. Ameen ♡</p>
+</section>
 <button class="install" id="install" hidden>Install Nikah Countdown</button>
 <script>
 const target=new Date(2027,3,29,0,0,0,0).getTime();
@@ -541,42 +587,23 @@ function update(){
 }
 update();setInterval(update,1000);
 
+function updateElapsed(prefix,start){
+ const now=Date.now();
+ let elapsed=Math.max(0,Math.floor((now-start)/1000));
+ const days=Math.floor(elapsed/86400);elapsed%=86400;
+ const hours=Math.floor(elapsed/3600);elapsed%=3600;
+ const minutes=Math.floor(elapsed/60);const seconds=elapsed%60;
+ const values={days,hours,minutes,seconds};
+ Object.entries(values).forEach(([key,value])=>{
+  const node=el(prefix+'-'+key);
+  if(node)node.textContent=key==='days'?value.toLocaleString():String(value).padStart(2,'0');
+ });
+}
 const engagedStart=Date.UTC(2026,7,15,0,0,0);
-function addMonthsClamped(date,months){
- const year=date.getUTCFullYear(),month=date.getUTCMonth()+months,day=date.getUTCDate();
- const first=new Date(Date.UTC(year,month,1,date.getUTCHours(),date.getUTCMinutes(),date.getUTCSeconds()));
- const lastDay=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
- first.setUTCDate(Math.min(day,lastDay));
- return first;
-}
-function updateEngaged(){
- const now=new Date(Date.now()+330*60000);
- const current=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds());
- let cursor=new Date(engagedStart),years=0,months=0;
- while(addMonthsClamped(cursor,12).getTime()<=current){cursor=addMonthsClamped(cursor,12);years++;}
- while(addMonthsClamped(cursor,1).getTime()<=current){cursor=addMonthsClamped(cursor,1);months++;}
- let remaining=current-cursor.getTime();
- const days=Math.floor(remaining/86400000);cursor=new Date(cursor.getTime()+days*86400000);remaining=current-cursor.getTime();
- const hours=Math.floor(remaining/3600000);remaining%=3600000;
- const minutes=Math.floor(remaining/60000);const seconds=Math.floor((remaining%60000)/1000);
- const values={years,months,days,hours,minutes,seconds};
- Object.entries(values).forEach(([key,value])=>{const node=el('eng-'+key);if(node)node.textContent=key==='hours'||key==='minutes'||key==='seconds'?String(value).padStart(2,'0'):value.toLocaleString();});
-}
-updateEngaged();setInterval(updateEngaged,1000);
 const greetedStart=Date.UTC(2026,7,30,0,0,0);
-function updateGreeted(){
- const now=new Date(Date.now()+330*60000);
- const current=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds());
- let cursor=new Date(greetedStart),years=0,months=0;
- while(addMonthsClamped(cursor,12).getTime()<=current){cursor=addMonthsClamped(cursor,12);years++;}
- while(addMonthsClamped(cursor,1).getTime()<=current){cursor=addMonthsClamped(cursor,1);months++;}
- let remaining=current-cursor.getTime();
- const days=Math.floor(remaining/86400000);cursor=new Date(cursor.getTime()+days*86400000);remaining=current-cursor.getTime();
- const hours=Math.floor(remaining/3600000);remaining%=3600000;
- const minutes=Math.floor(remaining/60000);const seconds=Math.floor((remaining%60000)/1000);
- const values={years,months,days,hours,minutes,seconds};
- Object.entries(values).forEach(([key,value])=>{const node=el('greet-'+key);if(node)node.textContent=key==='hours'||key==='minutes'||key==='seconds'?String(value).padStart(2,'0'):value.toLocaleString();});
-}
+function updateEngaged(){updateElapsed('eng',engagedStart)}
+function updateGreeted(){updateElapsed('greet',greetedStart)}
+updateEngaged();setInterval(updateEngaged,1000);
 updateGreeted();setInterval(updateGreeted,1000);
 
 
