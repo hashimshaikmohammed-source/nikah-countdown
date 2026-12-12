@@ -635,6 +635,22 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 .engaged-counter>.alhamdulillah-footer,
 .greeted-counter>.alhamdulillah-footer{margin-top:17px}
 </style>
+<style id="tap-date-heart-rain">
+.heart-rain-trigger{cursor:pointer;display:inline-block;position:relative;z-index:8;touch-action:manipulation;transition:transform .18s ease,filter .18s ease}
+.heart-rain-trigger:active{transform:scale(1.2);filter:drop-shadow(0 0 9px #ff668b)}
+.heart-rain-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:20}
+.heart-rain-heart{position:absolute;top:-48px;left:var(--heart-x);font-size:var(--heart-size);line-height:1;opacity:0;
+ color:#ff4d75;text-shadow:0 2px 4px #6b102b,0 0 9px #ff9bb5,0 0 18px #ff4778;
+ animation:heartRainFall var(--heart-duration) cubic-bezier(.2,.65,.35,1) forwards;
+}
+@keyframes heartRainFall{
+ 0%{transform:translate3d(0,-20px,0) rotate(-18deg) scale(.45);opacity:0}
+ 12%{opacity:1}
+ 78%{opacity:.95}
+ 100%{transform:translate3d(var(--heart-drift),105vh,0) rotate(var(--heart-rotate)) scale(1.08);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.heart-rain-heart{animation-duration:1.2s!important}}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -650,7 +666,7 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 <div class="unit"><div class="value" id="minutes">--</div><div class="label">MINUTES</div></div>
 <div class="unit"><div class="value" id="seconds">--</div><div class="label">SECONDS</div></div>
 </section>
-<div class="nikah-date-plaque"><span class="date-icon">▦</span> 29<sup>th</sup> APR 2027</div>
+<div class="nikah-date-plaque"><span class="date-icon heart-rain-trigger" role="button" tabindex="0" aria-label="Show a rain of hearts">▦</span> 29<sup>th</sup> APR 2027</div>
 <p class="nikah-blessing">May Allah make our Nikah easy,<br>blessed and fill our lives with barakah. Ameen ♡</p>
 <div class="alhamdulillah-footer">Alhamdulillah <span>✦</span></div>
 </main>
@@ -664,7 +680,7 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 <div class="unit"><div class="value" id="eng-minutes">00</div><div class="label">MINUTES</div></div>
 <div class="unit"><div class="value" id="eng-seconds">00</div><div class="label">SECONDS</div></div>
 </div>
-<div class="event-date"><span class="date-icon">▦</span> 15<sup>th</sup> AUG 2026</div>
+<div class="event-date"><span class="date-icon heart-rain-trigger" role="button" tabindex="0" aria-label="Show a rain of hearts">▦</span> 15<sup>th</sup> AUG 2026</div>
 <p class="memory-blessing">May Allah bless our journey with love, happiness and barakah. Ameen ♡</p>
 <div class="alhamdulillah-footer">Alhamdulillah <span>✦</span></div>
 </section>
@@ -678,7 +694,7 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 <div class="unit"><div class="value" id="greet-minutes">00</div><div class="label">MINUTES</div></div>
 <div class="unit"><div class="value" id="greet-seconds">00</div><div class="label">SECONDS</div></div>
 </div>
-<div class="event-date"><span class="date-icon">▦</span> 30<sup>th</sup> AUG 2026</div>
+<div class="event-date"><span class="date-icon heart-rain-trigger" role="button" tabindex="0" aria-label="Show a rain of hearts">▦</span> 30<sup>th</sup> AUG 2026</div>
 <p class="memory-blessing">May Allah bless our journey with love, happiness and barakah. Ameen ♡</p>
 <div class="alhamdulillah-footer">Alhamdulillah <span>✦</span></div>
 </section>
@@ -744,5 +760,35 @@ let deferred;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;el('install').hidden=false;});
 el('install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;el('install').hidden=true;});
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+
+function showerHearts(trigger){
+ const host=trigger.closest('.app,.engaged-counter,.greeted-counter');
+ if(!host)return;
+ let layer=host.querySelector('.heart-rain-layer');
+ if(!layer){layer=document.createElement('div');layer.className='heart-rain-layer';layer.setAttribute('aria-hidden','true');host.appendChild(layer);}
+ const hearts=['♥','❤','♡','💕','💗'];
+ for(let i=0;i<34;i++){
+  const heart=document.createElement('span');
+  heart.className='heart-rain-heart';
+  heart.textContent=hearts[i%hearts.length];
+  heart.style.setProperty('--heart-x',(Math.random()*96)+'%');
+  heart.style.setProperty('--heart-size',(14+Math.random()*22)+'px');
+  heart.style.setProperty('--heart-duration',(2.1+Math.random()*1.7)+'s');
+  heart.style.setProperty('--heart-drift',((Math.random()-.5)*130)+'px');
+  heart.style.setProperty('--heart-rotate',((Math.random()-.5)*100)+'deg');
+  heart.addEventListener('animationend',()=>heart.remove(),{once:true});
+  layer.appendChild(heart);
+ }
+}
+document.addEventListener('click',e=>{
+ const trigger=e.target.closest('.heart-rain-trigger');
+ if(trigger)showerHearts(trigger);
+});
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.matches('.heart-rain-trigger')){
+  e.preventDefault();showerHearts(e.target);
+ }
+});
+
 </script>
 </body></html>
