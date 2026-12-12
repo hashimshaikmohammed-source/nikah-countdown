@@ -340,8 +340,46 @@ body{flex-direction:column;align-items:center}
 @media(min-width:561px){.engaged-counter,.greeted-counter{border-left:1px solid #b88c4e;border-right:1px solid #b88c4e}}
 </style>
 
+
+<style id="single-continuous-poster-background">
+/* One continuous poster backdrop shared by the Nikah, Engaged and First Greeted sections */
+body{background:#160f0c!important}
+.single-scene{
+  width:min(100vw,560px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#2a1b12;
+  background-image:linear-gradient(180deg,rgba(20,11,7,.10),rgba(28,15,9,.26)),url('wedding-poster.jpg');
+  background-position:center top;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  box-shadow:0 12px 50px #0008;
+}
+.single-scene>.app{width:100%;border:0!important;box-shadow:none!important}
+.single-scene>.app .poster{visibility:hidden}
+.single-scene>.engaged-counter,.single-scene>.greeted-counter{
+  width:100%;
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.single-scene>.engaged-counter::before,.single-scene>.greeted-counter::before,
+.single-scene>.engaged-counter::after,.single-scene>.greeted-counter::after{display:none!important}
+.single-scene>.engaged-counter .engaged-unit,
+.single-scene>.greeted-counter .greeted-unit{
+  background:linear-gradient(180deg,rgba(43,27,17,.91),rgba(27,17,12,.94));
+  border-color:rgba(231,190,120,.78);
+  box-shadow:0 2px 12px #0008,0 0 9px #e5bc7755;
+}
+@media(min-width:561px){.single-scene{border-left:1px solid #b88c4e;border-right:1px solid #b88c4e}}
+@media(prefers-reduced-motion:reduce){.single-scene{scroll-behavior:auto}}
+</style>
+
 </head>
 <body>
+<div class="single-scene">
 <main class="app" aria-label="Nikah countdown">
 <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
 <img class="poster" src="wedding-poster.jpg" alt="Muslim bride and groom seen only from behind at a wedding, in ivory and gold outfits">
@@ -380,6 +418,7 @@ body{flex-direction:column;align-items:center}
 <div class="greeted-unit"><div class="greeted-value" id="greet-minutes">00</div><div class="greeted-label">MINUTES</div></div>
 <div class="greeted-unit"><div class="greeted-value" id="greet-seconds">00</div><div class="greeted-label">SECONDS</div></div>
 </div></section>
+</div>
 <button class="install" id="install" hidden>Install Nikah Countdown</button>
 <script>
 const target=new Date(2027,3,29,0,0,0,0).getTime();
