@@ -89,6 +89,36 @@ body{display:flex;justify-content:center;align-items:flex-start}
 @media(max-width:360px){.couple-names{padding:.2em .05em;font-size:clamp(17px,5.5vw,21px)}}
 @media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
 
+
+/* Clean name treatment: no capsule, luminous gold lettering with a crisp black outline */
+.couple-names{
+  background:none!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:0!important;
+  box-shadow:none!important;
+  color:#ffd66e!important;
+  -webkit-text-fill-color:transparent!important;
+  background-image:linear-gradient(180deg,#fff4c5 0%,#ffe08a 28%,#e8ad3f 58%,#fff0ad 78%,#c77a22 100%)!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  -webkit-text-stroke:1.35px #120904;
+  paint-order:stroke fill;
+  text-shadow:0 2px 2px #000,0 0 5px #fff0b0,0 0 12px #ffd15e,0 0 24px #e69a28,0 0 38px #b96c18;
+  filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 9px #e9ad45);
+  animation:goldNameGlow 2.4s ease-in-out infinite alternate!important;
+}
+.couple-names::before,.couple-names::after{
+  color:#ffdf8b!important;
+  -webkit-text-fill-color:#ffdf8b!important;
+  -webkit-text-stroke:.8px #120904;
+  text-shadow:0 0 5px #fff0b0,0 0 13px #f4bd51,0 0 22px #d18b30;
+}
+@keyframes goldNameGlow{
+  from{filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 6px #d9952d)}
+  to{filter:drop-shadow(0 3px 4px #000) drop-shadow(0 0 15px #ffe18a) drop-shadow(0 0 25px #d88a27)}
+}
+@media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
 </style>
 </head>
 <body>
