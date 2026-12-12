@@ -9,14 +9,14 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet">
 <title>Time Left For Our Nikah</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#160f0c;color:#fff0d2;font-family:Georgia,'Times New Roman',serif}
 body{display:flex;justify-content:center;align-items:flex-start}
 .app{width:min(100vw,560px);position:relative;line-height:1}
 .poster{width:100%;height:auto;display:block}
-.couple-names{position:absolute;top:27.5%;left:2%;right:2%;text-align:center;color:#ffe7ad;font-family:'Cinzel Decorative',Georgia,serif;font-size:clamp(21px,6.2vw,37px);font-weight:700;letter-spacing:.035em;line-height:1.2;white-space:nowrap;background:linear-gradient(180deg,#fff5d6 0%,#f5d58c 32%,#c78a35 68%,#fff0bd 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 2px 3px #1b0e06,0 0 8px #fff0bd,0 0 17px #e8b75f,0 0 30px #c98732;z-index:4;filter:drop-shadow(0 2px 5px #0009) drop-shadow(0 0 8px #e6b65d)}
+.couple-names{position:absolute;top:27.5%;left:2%;right:2%;text-align:center;color:#ffe7ad;font-family:'Berkshire Swash','Cinzel Decorative',Georgia,serif;font-size:clamp(25px,7vw,41px);font-weight:700;letter-spacing:.035em;line-height:1.2;white-space:nowrap;background:linear-gradient(180deg,#fff5d6 0%,#f5d58c 32%,#c78a35 68%,#fff0bd 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 2px 3px #1b0e06,0 0 8px #fff0bd,0 0 17px #e8b75f,0 0 30px #c98732;z-index:4;filter:drop-shadow(0 2px 5px #0009) drop-shadow(0 0 8px #e6b65d)}
 .couple-names::before,.couple-names::after{content:"✧";display:inline-block;color:#ffe6ad;font-family:Georgia,serif;font-size:.42em;vertical-align:middle;margin:0 .55em;text-shadow:0 0 10px #ffd77d}
 @media(max-width:360px){.couple-names{font-size:clamp(18px,5.8vw,22px)}.couple-names::before,.couple-names::after{margin:0 .25em}}
 .live-countdown{position:absolute;left:6%;right:6%;top:64.3%;height:10.5%;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:5px 3px;border:2px solid #d9ae62;border-radius:14px;background:linear-gradient(180deg,rgba(22,13,8,.98),rgba(43,25,13,.98));box-shadow:0 5px 20px #0009}
@@ -138,3 +138,39 @@ el('install').addEventListener('click',async()=>{if(!deferred)return;deferred.pr
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 </script>
 </body></html>
+<style>
+/* English couple names styled to echo ornate Nikah wedding lettering */
+.couple-names{
+  font-family:'Berkshire Swash','Cinzel Decorative',Georgia,serif;
+  font-size:clamp(25px,7vw,41px);
+  font-weight:400;
+  letter-spacing:.005em;
+  line-height:1.28;
+  color:#fff0c8;
+  -webkit-text-fill-color:#fff0c8;
+  -webkit-text-stroke:.45px #704318;
+  text-shadow:0 2px 2px #170b05,0 0 4px #fff8df,0 0 11px #ffe5a2,0 0 23px #e4aa4d,0 0 34px #a96520;
+  background:linear-gradient(180deg,rgba(20,10,5,.9),rgba(47,27,12,.86));
+  border:1px solid #f3d18b;
+  border-radius:999px;
+  padding:.13em .18em .2em;
+  box-shadow:0 0 0 2px #70451d,0 4px 16px #000c,0 0 22px #e9b85d99,inset 0 1px 7px #fff2ce55;
+  animation:nikahLetterGlow 2.5s ease-in-out infinite alternate;
+}
+.couple-names::before,.couple-names::after{
+  font-family:Georgia,serif;
+  font-size:.4em;
+  margin:0 .5em;
+  color:#ffe9b7;
+  -webkit-text-fill-color:#ffe9b7;
+}
+@keyframes nikahLetterGlow{
+  from{filter:drop-shadow(0 2px 4px #000b);box-shadow:0 0 0 2px #70451d,0 4px 16px #000c,0 0 13px #e9b85d77,inset 0 1px 7px #fff2ce55}
+  to{filter:drop-shadow(0 2px 6px #000b);box-shadow:0 0 0 2px #956225,0 4px 18px #000c,0 0 27px #ffe0aacc,inset 0 1px 9px #fff2ce88}
+}
+@media(max-width:360px){
+  .couple-names{font-size:clamp(20px,6.1vw,25px);padding:.18em .06em}
+  .couple-names::before,.couple-names::after{margin:0 .22em}
+}
+@media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
+</style>
