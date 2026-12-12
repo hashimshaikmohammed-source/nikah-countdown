@@ -36,12 +36,23 @@ body{display:flex;justify-content:center;align-items:flex-start}
 @keyframes countdownGlow{0%,100%{box-shadow:0 5px 20px #0009,0 0 7px #d9ae6255}50%{box-shadow:0 5px 24px #000b,0 0 19px #e6c17e99}}
 @keyframes numberPop{0%{transform:translateY(5px) scale(.94);opacity:.55}100%{transform:translateY(0) scale(1);opacity:1}}
 @keyframes installGlow{0%,100%{box-shadow:0 4px 20px #0008,0 0 0 #e6c17e00}50%{box-shadow:0 4px 22px #0009,0 0 14px #e6c17e99}}
-@media(prefers-reduced-motion:reduce){.app,.app::after,.couple-names,.live-countdown,.install,.value.tick{animation:none!important;transition:none!important}}
+
+/* Strong, clearly visible golden motion */
+.sparkle-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.sparkle{position:absolute;display:block;color:#ffe5a3;font-size:clamp(13px,3.5vw,22px);line-height:1;text-shadow:0 0 5px #fff0c2,0 0 13px #e9b85d,0 0 24px #d18b30;opacity:0;animation:floatSparkle var(--duration,5s) ease-in-out var(--delay,0s) infinite}
+.sparkle:nth-child(3n){font-size:clamp(9px,2.5vw,15px);animation-name:floatSparkleSide}
+.sparkle:nth-child(4n){color:#fff8dc}
+@keyframes floatSparkle{0%{opacity:0;transform:translate3d(0,24px,0) rotate(0) scale(.45)}15%{opacity:1}65%{opacity:.85}100%{opacity:0;transform:translate3d(10px,-115px,0) rotate(150deg) scale(1.25)}}
+@keyframes floatSparkleSide{0%{opacity:0;transform:translate3d(0,18px,0) rotate(0) scale(.5)}20%{opacity:.95}70%{opacity:.8}100%{opacity:0;transform:translate3d(-18px,-95px,0) rotate(-130deg) scale(1.15)}}
+.couple-names{animation:nameGlow 2s ease-in-out infinite alternate}
+.live-countdown{animation:countdownGlow 2s ease-in-out infinite}
+.install{animation:installGlow 1.8s ease-in-out infinite}
 
 </style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
+<div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
 <img class="poster" src="wedding-poster.jpg" alt="Muslim bride and groom seen only from behind at a wedding, in ivory and gold outfits">
 <div class="couple-names">Hashim ❤️ Hayat</div>
 <section class="live-countdown" aria-label="Live countdown to Nikah">
@@ -68,6 +79,19 @@ function update(){
  ['days','hours','minutes','seconds'].forEach(id=>{const node=el(id);node.classList.remove('tick');void node.offsetWidth;node.classList.add('tick');});
 }
 update();setInterval(update,1000);
+const sparkleLayer=el('sparkles');
+const sparklePositions=[
+ [9,17],[22,29],[38,13],[55,23],[73,15],[89,32],[14,46],[31,56],
+ [48,43],[67,52],[84,61],[7,72],[25,82],[44,75],[62,87],[79,78],[93,88],[52,94]
+];
+sparklePositions.forEach(([x,y],i)=>{
+ const star=document.createElement('span');
+ star.className='sparkle';star.textContent=i%3===0?'✧':'✦';
+ star.style.left=x+'%';star.style.top=y+'%';
+ star.style.setProperty('--delay',(-((i*0.73)%5))+'s');
+ star.style.setProperty('--duration',(4.2+(i%5)*0.65)+'s');
+ sparkleLayer.appendChild(star);
+});
 let deferred;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;el('install').hidden=false;});
 el('install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;el('install').hidden=true;});
