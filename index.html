@@ -269,12 +269,62 @@ body{display:flex;justify-content:center;align-items:flex-start}
 @media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
 </style>
 
+
+<style id="couple-glitter-v20">
+/* Fine animated glitter on both names; keep the heart visibly red and luminous */
+.couple-names .glitter-name{
+  display:inline-block;
+  color:#f5cf70!important;
+  -webkit-text-fill-color:transparent!important;
+  background-image:
+    radial-gradient(circle at 12% 28%,#fff9dc 0 1px,transparent 1.8px),
+    radial-gradient(circle at 42% 72%,#fff0b2 0 1px,transparent 1.9px),
+    radial-gradient(circle at 76% 22%,#fff 0 .8px,transparent 1.7px),
+    radial-gradient(circle at 91% 66%,#ffe7a0 0 1px,transparent 1.8px),
+    linear-gradient(110deg,#b87920 0%,#ffe8a0 18%,#d99b35 34%,#fff8d5 49%,#c58a2d 64%,#ffedb0 82%,#b87920 100%)!important;
+  background-size:34px 28px,41px 32px,29px 26px,37px 31px,220% 100%!important;
+  background-position:0 0,7px 4px,13px 8px,3px 12px,0 50%!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  -webkit-text-stroke:.5px #4b2b0c!important;
+  paint-order:stroke fill!important;
+  filter:drop-shadow(0 1px 2px #000b) drop-shadow(0 0 5px #f6d47f);
+  animation:nameGlitterSweep 3.2s linear infinite, nameGlitterGlow 2.4s ease-in-out infinite alternate;
+}
+.couple-names .glitter-heart{
+  display:inline-block;
+  color:#ff344d!important;
+  -webkit-text-fill-color:#ff344d!important;
+  font-family:Arial,sans-serif!important;
+  font-size:.78em!important;
+  vertical-align:.06em;
+  -webkit-text-stroke:.45px #5c0714;
+  filter:drop-shadow(0 0 3px #ff9aa5) drop-shadow(0 0 9px #ff2448) drop-shadow(0 0 15px #ffb3bd);
+  animation:heartGlitter 1.9s ease-in-out infinite alternate;
+}
+@keyframes nameGlitterSweep{
+  0%{background-position:0 0,7px 4px,13px 8px,3px 12px,0% 50%}
+  100%{background-position:0 0,7px 4px,13px 8px,3px 12px,220% 50%}
+}
+@keyframes nameGlitterGlow{
+  from{filter:drop-shadow(0 1px 2px #000b) drop-shadow(0 0 4px #d99b35)}
+  to{filter:drop-shadow(0 1px 2px #000b) drop-shadow(0 0 11px #fff0b2)}
+}
+@keyframes heartGlitter{
+  from{filter:drop-shadow(0 0 3px #ff9aa5) drop-shadow(0 0 7px #ff2448)}
+  to{filter:drop-shadow(0 0 6px #fff0c2) drop-shadow(0 0 15px #ff2448) drop-shadow(0 0 22px #ffb3bd)}
+}
+@media(prefers-reduced-motion:reduce){
+  .couple-names .glitter-name,.couple-names .glitter-heart{animation:none!important}
+}
+</style>
+
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
 <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
 <img class="poster" src="wedding-poster.jpg" alt="Muslim bride and groom seen only from behind at a wedding, in ivory and gold outfits">
-<div class="couple-names">Hashim ❤️ Hayat</div>
+<div class="couple-names"><span class="glitter-name">Hashim</span> <span class="glitter-heart" aria-label="love">❤️</span> <span class="glitter-name">Hayat</span></div>
 <section class="live-countdown" aria-label="Live countdown to Nikah">
 <div class="unit"><div class="value" id="days">---</div><div class="label">DAYS</div></div>
 <div class="unit"><div class="value" id="hours">--</div><div class="label">HOURS</div></div>
