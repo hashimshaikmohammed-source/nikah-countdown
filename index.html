@@ -322,17 +322,22 @@ body{display:flex;justify-content:center;align-items:flex-start}
 
 <style id="engaged-counter-style">
 body{flex-direction:column;align-items:center}
-.engaged-counter,.greeted-counter{width:min(100vw,560px);padding:25px 16px 34px;text-align:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 5%,rgba(255,245,215,.92),transparent 42%),radial-gradient(ellipse at 0% 65%,rgba(222,153,123,.48),transparent 36%),radial-gradient(ellipse at 100% 65%,rgba(222,153,123,.48),transparent 36%),linear-gradient(180deg,#f5dfc7 0%,#d7a77e 45%,#8d573d 100%);border-top:2px solid #e8c27f;box-shadow:0 -5px 22px #0005}
+.engaged-counter,.greeted-counter{width:min(100vw,560px);padding:25px 16px 34px;text-align:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 5%,rgba(255,245,215,.92),transparent 42%),radial-gradient(ellipse at 0% 65%,rgba(222,153,123,.48),transparent 36%),radial-gradient(ellipse at 100% 65%,rgba(222,153,123,.48),transparent 36%),linear-gradient(180deg,#d7a77e 0%,#bd8968 100%);border:0;box-shadow:none}
+.engaged-counter{padding-top:29px}
+.greeted-counter{padding-top:25px}
+.ceremony-shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(112deg,transparent 0%,rgba(255,226,160,0) 35%,rgba(255,248,218,.34) 48%,rgba(255,226,160,.08) 54%,transparent 68%);background-size:230% 100%;animation:goldenSweep 7s ease-in-out infinite}
+.engaged-counter>.sparkle-layer,.greeted-counter>.sparkle-layer{z-index:3;opacity:.95}
+.engaged-title,.greeted-title,.event-date,.engaged-grid,.greeted-grid{position:relative;z-index:4}
+.engaged-counter .event-date,.greeted-counter .event-date{box-shadow:0 0 10px #f4d28b99,0 0 26px #d99b3e88,0 4px 15px #0009;animation:countdownGlow 2.4s ease-in-out infinite}
 .engaged-counter::before,.greeted-counter::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.75;background:radial-gradient(ellipse at 8% 0%,#fff0d7 0 4%,transparent 4.5%),radial-gradient(ellipse at 20% 0%,#d99a83 0 3%,transparent 3.5%),radial-gradient(ellipse at 35% 0%,#fff0d7 0 4%,transparent 4.5%),radial-gradient(ellipse at 65% 0%,#fff0d7 0 4%,transparent 4.5%),radial-gradient(ellipse at 80% 0%,#d99a83 0 3%,transparent 3.5%),radial-gradient(ellipse at 92% 0%,#fff0d7 0 4%,transparent 4.5%),repeating-linear-gradient(90deg,transparent 0 9%,rgba(255,247,224,.15) 9.3% 9.7%,transparent 10% 20%)}
 .engaged-counter::after,.greeted-counter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(90deg,transparent,#ffe6ad,transparent);opacity:.6;z-index:-1}
-.greeted-counter{border-top:1px solid #f0d39a}
 .engaged-title,.greeted-title{margin:0 0 18px;color:#f2d49b;font-family:'Great Vibes',cursive;font-size:clamp(38px,9vw,48px);font-weight:400;text-shadow:0 0 8px #d9ae62,0 2px 4px #000}
 .engaged-grid,.greeted-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .event-date{display:inline-block;margin:-7px auto 18px;padding:8px 22px;border:2px solid #d9ae62;border-radius:14px;background:linear-gradient(180deg,rgba(22,13,8,.98),rgba(43,25,13,.98));box-shadow:0 0 10px #f4d28b77,0 0 18px #d99b3e66,0 4px 12px #0008;color:#fff0d2;font-family:Georgia,serif;font-size:clamp(13px,3.5vw,16px);font-weight:bold;letter-spacing:.04em;text-shadow:0 1px 2px #000;font-variant-numeric:tabular-nums}
 .engaged-unit,.greeted-unit{padding:12px 4px;border:1px solid #8e6938;border-radius:10px;background:linear-gradient(180deg,#2b1b11,#1b110c);box-shadow:0 0 10px #d9ae6233}
 .engaged-value,.greeted-value{font-size:clamp(22px,6vw,32px);font-weight:bold;color:#fff0d2;font-variant-numeric:tabular-nums}
 .engaged-label,.greeted-label{margin-top:5px;font-size:10px;letter-spacing:.12em;color:#e6c68d}
-@media(min-width:561px){.engaged-counter{border:1px solid #b88c4e;border-top:0}}
+@media(min-width:561px){.engaged-counter,.greeted-counter{border-left:1px solid #b88c4e;border-right:1px solid #b88c4e}}
 </style>
 
 </head>
@@ -350,6 +355,7 @@ body{flex-direction:column;align-items:center}
 </main>
 
 <section class="engaged-counter" aria-label="Engaged counter">
+<div class="ceremony-shine" aria-hidden="true"></div><div class="sparkle-layer section-sparkles" id="engaged-sparkles" aria-hidden="true"></div>
 <h2 class="engaged-title">Engaged</h2>
 <div class="event-date">15th August 2026</div>
 <div class="engaged-grid">
@@ -363,6 +369,7 @@ body{flex-direction:column;align-items:center}
 </section>
 
 <section class="greeted-counter" aria-label="First Greeted counter">
+<div class="ceremony-shine" aria-hidden="true"></div><div class="sparkle-layer section-sparkles" id="greeted-sparkles" aria-hidden="true"></div>
 <h2 class="greeted-title">First Greeted</h2>
 <div class="event-date">30th August 2026</div>
 <div class="greeted-grid">
@@ -434,14 +441,20 @@ const sparklePositions=[
  [9,17],[22,29],[38,13],[55,23],[73,15],[89,32],[14,46],[31,56],
  [48,43],[67,52],[84,61],[7,72],[25,82],[44,75],[62,87],[79,78],[93,88],[52,94]
 ];
-sparklePositions.forEach(([x,y],i)=>{
- const star=document.createElement('span');
- star.className='sparkle';star.textContent=i%3===0?'✧':'✦';
- star.style.left=x+'%';star.style.top=y+'%';
- star.style.setProperty('--delay',(-((i*0.73)%5))+'s');
- star.style.setProperty('--duration',(4.2+(i%5)*0.65)+'s');
- sparkleLayer.appendChild(star);
-});
+function addSparkles(layer,count=18){
+ if(!layer)return;
+ sparklePositions.slice(0,count).forEach(([x,y],i)=>{
+  const star=document.createElement('span');
+  star.className='sparkle';star.textContent=i%3===0?'✧':'✦';
+  star.style.left=x+'%';star.style.top=y+'%';
+  star.style.setProperty('--delay',(-((i*0.73)%5))+'s');
+  star.style.setProperty('--duration',(4.2+(i%5)*0.65)+'s');
+  layer.appendChild(star);
+ });
+}
+addSparkles(sparkleLayer);
+addSparkles(el('engaged-sparkles'));
+addSparkles(el('greeted-sparkles'));
 let deferred;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;el('install').hidden=false;});
 el('install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;el('install').hidden=true;});
