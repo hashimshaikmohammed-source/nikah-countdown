@@ -7,13 +7,18 @@
 <meta name="description" content="Live countdown to our Nikah on 29th April 2027.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 <title>Time Left For Our Nikah</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#160f0c;color:#fff0d2;font-family:Georgia,'Times New Roman',serif}
 body{display:flex;justify-content:center;align-items:flex-start}
 .app{width:min(100vw,560px);position:relative;line-height:1}
 .poster{width:100%;height:auto;display:block}
-.couple-names{position:absolute;top:28.2%;left:5%;right:5%;text-align:center;color:#ffe2a0;font-size:clamp(15px,4vw,24px);font-weight:bold;text-shadow:0 2px 8px #000;z-index:2}
+.couple-names{position:absolute;top:27.5%;left:3%;right:3%;text-align:center;color:#ffe2a0;font-family:'Great Vibes','Brush Script MT',cursive;font-size:clamp(30px,8.2vw,48px);font-weight:400;letter-spacing:.015em;line-height:1.15;white-space:nowrap;text-shadow:0 2px 3px #1b0e06,0 0 7px #fff0bd,0 0 16px #e8b75f,0 0 28px #c98732;z-index:4;filter:drop-shadow(0 2px 5px #0009)}
+.couple-names::before,.couple-names::after{content:"✧";display:inline-block;color:#ffe6ad;font-family:Georgia,serif;font-size:.42em;vertical-align:middle;margin:0 .55em;text-shadow:0 0 10px #ffd77d}
+@media(max-width:360px){.couple-names{font-size:clamp(26px,7.5vw,32px)}.couple-names::before,.couple-names::after{margin:0 .25em}}
 .live-countdown{position:absolute;left:6%;right:6%;top:64.3%;height:10.5%;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;padding:5px 3px;border:2px solid #d9ae62;border-radius:14px;background:linear-gradient(180deg,rgba(22,13,8,.98),rgba(43,25,13,.98));box-shadow:0 5px 20px #0009}
 .unit{text-align:center;border-right:1px solid #b38a4e;min-width:0}.unit:last-child{border:0}
 .value{font-size:clamp(20px,6.7vw,38px);font-weight:bold;color:#fff0d2;font-variant-numeric:tabular-nums;white-space:nowrap}
