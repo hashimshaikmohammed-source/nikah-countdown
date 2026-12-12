@@ -436,12 +436,57 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 }
 @media(prefers-reduced-motion:reduce){.nikah-title{animation:none!important}}
 </style>
+
+<style id="restore-all-opening-copy">
+.app{overflow:hidden}
+.opening-kicker,.nikah-title,.opening-subtitle,.couple-names,.nikah-date-plaque,.nikah-blessing{position:absolute;left:3%;right:3%;z-index:4;text-align:center;pointer-events:none}
+.opening-kicker{
+ top:10.3%;font:italic clamp(20px,5.4vw,30px) Georgia,serif;
+ color:#fff0ce;text-shadow:0 2px 4px #000,0 0 10px #e7bd70;
+}
+.nikah-title{
+ top:15.1%;margin:0;font:clamp(65px,17vw,96px)/1.05 'Great Vibes',cursive;
+ color:#f7d28a;text-shadow:0 2px 2px #321b0a,0 0 7px #fff0bd,0 0 17px #d99b43,0 3px 5px #000b;
+ -webkit-text-stroke:.35px #754b1d;
+}
+.nikah-title .title-heart{font-family:Georgia,serif;font-size:.62em;vertical-align:middle}
+.opening-subtitle{
+ top:42.2%;font:italic clamp(13px,3.6vw,19px)/1.42 Georgia,serif;
+ color:#ffe8b7;text-shadow:0 2px 4px #160b05,0 0 9px #8b5c2b;
+}
+.opening-subtitle span{color:#ffe3a0}
+.couple-names{top:27.5%;z-index:5}
+.nikah-date-plaque{
+ top:78.2%;left:18%;right:18%;padding:10px 5px;
+ border:2px solid #d8ad63;border-radius:18px;
+ background:linear-gradient(180deg,#fff0c8,#e4b96d 45%,#f9e4ad);
+ color:#38200e;font:bold clamp(17px,5.2vw,27px) Georgia,serif;
+ box-shadow:0 0 9px #fff0b0,0 0 20px #d99b43,0 4px 9px #0009;
+ text-shadow:0 1px 0 #fff4d4;
+}
+.nikah-date-plaque sup{font-size:.55em}
+.date-icon{margin-right:.35em}
+.nikah-blessing{
+ top:85.7%;font:italic clamp(14px,3.8vw,20px)/1.4 Georgia,serif;
+ color:#2b170b;text-shadow:0 1px 0 #fff1d0,0 0 5px #fff0c2;
+}
+@media(max-width:380px){
+ .opening-kicker{top:10%;font-size:clamp(17px,5vw,21px)}
+ .nikah-title{top:15%;font-size:clamp(58px,16vw,70px)}
+ .opening-subtitle{top:42%;font-size:clamp(12px,3.4vw,14px)}
+ .nikah-date-plaque{left:14%;right:14%;top:78%;font-size:clamp(16px,4.8vw,19px)}
+ .nikah-blessing{top:85.4%;font-size:clamp(12px,3.5vw,14px)}
+}
+</style>
+
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
 <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
 <img class="poster" src="wedding-poster.jpg" alt="Muslim bride and groom seen only from behind at a wedding, in ivory and gold outfits">
-<h1 class="nikah-title">Nikah</h1>
+<div class="opening-kicker">Time Left For Our</div>
+<h1 class="nikah-title">Nikah <span class="title-heart">♡</span></h1>
+<div class="opening-subtitle">Two souls, one promise, one beautiful journey.<br>InshaAllah, our forever begins soon. <span>♥</span></div>
 <div class="couple-names"><span class="glitter-name">Hashim</span> <span class="glitter-heart" aria-label="love">❤️</span> <span class="glitter-name">Hayat</span></div>
 <section class="live-countdown" aria-label="Live countdown to Nikah">
 <div class="unit"><div class="value" id="days">---</div><div class="label">DAYS</div></div>
@@ -449,6 +494,8 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 <div class="unit"><div class="value" id="minutes">--</div><div class="label">MINUTES</div></div>
 <div class="unit"><div class="value" id="seconds">--</div><div class="label">SECONDS</div></div>
 </section>
+<div class="nikah-date-plaque"><span class="date-icon">▦</span> 29<sup>th</sup> APR 2027</div>
+<p class="nikah-blessing">May Allah make our Nikah easy,<br>blessed and fill our lives with barakah. Ameen ♡</p>
 </main>
 
 <section class="engaged-counter" aria-label="Engaged counter">
