@@ -341,6 +341,32 @@ body{flex-direction:column;align-items:center}
 </style>
 
 
+
+<style id="one-blended-wedding-background">
+/* Keep the original Nikah poster at its natural size; visually blend both counters into one matching wedding backdrop */
+html,body{background:#2a1a12!important}
+body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),transparent 48%),linear-gradient(180deg,#3b2619 0%,#704a35 48%,#3b2619 100%)!important}
+.app{background:transparent!important}
+.engaged-counter,.greeted-counter{
+  background:radial-gradient(ellipse at 50% 0%,rgba(255,239,205,.20),transparent 55%),linear-gradient(180deg,#704a35 0%,#553725 100%)!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.engaged-counter::before,.greeted-counter::before,
+.engaged-counter::after,.greeted-counter::after{display:none!important}
+.engaged-counter,.greeted-counter{position:relative}
+.engaged-counter:after{
+  content:"";display:block!important;position:absolute;left:12%;right:12%;bottom:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,224,165,.55),transparent);
+}
+.engaged-counter .engaged-unit,.greeted-counter .greeted-unit{
+  background:linear-gradient(180deg,rgba(43,27,17,.92),rgba(27,17,12,.96));
+  border-color:rgba(231,190,120,.78);
+  box-shadow:0 2px 12px #0008,0 0 9px #e5bc7755;
+}
+@media(min-width:561px){.app,.engaged-counter,.greeted-counter{border-left:1px solid #b88c4e;border-right:1px solid #b88c4e}}
+</style>
+
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
