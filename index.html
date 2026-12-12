@@ -413,11 +413,35 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 @media(min-width:561px){.app{min-height:850px!important}}
 </style>
 
+
+<style id="restored-nikah-heading">
+/* Restore the original Nikah heading above the couple caption on the full-photo opening slide */
+.nikah-title{
+  position:absolute;top:15.5%;left:3%;right:3%;z-index:4;
+  margin:0;text-align:center;
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(48px,12vw,68px);font-weight:400;line-height:1.05;
+  color:#f6d69a;
+  -webkit-text-fill-color:#f6d69a;
+  -webkit-text-stroke:.55px #5b3515;
+  paint-order:stroke fill;
+  text-shadow:0 1px 0 #fff0c7,0 2px 2px #6f461e,0 3px 4px #0009,
+    0 0 7px #f8dca5,0 0 13px #c58b43;
+  filter:drop-shadow(0 2px 3px #0009);
+  animation:restoredNikahGlow 3s ease-in-out infinite alternate;
+}
+@keyframes restoredNikahGlow{
+  from{filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 5px #c58b43)}
+  to{filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 12px #f8dca5)}
+}
+@media(prefers-reduced-motion:reduce){.nikah-title{animation:none!important}}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
 <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
 <img class="poster" src="wedding-poster.jpg" alt="Muslim bride and groom seen only from behind at a wedding, in ivory and gold outfits">
+<h1 class="nikah-title">Nikah</h1>
 <div class="couple-names"><span class="glitter-name">Hashim</span> <span class="glitter-heart" aria-label="love">❤️</span> <span class="glitter-name">Hayat</span></div>
 <section class="live-countdown" aria-label="Live countdown to Nikah">
 <div class="unit"><div class="value" id="days">---</div><div class="label">DAYS</div></div>
