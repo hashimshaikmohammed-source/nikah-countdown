@@ -319,6 +319,18 @@ body{display:flex;justify-content:center;align-items:flex-start}
 }
 </style>
 
+
+<style id="engaged-counter-style">
+body{flex-direction:column;align-items:center}
+.engaged-counter{width:min(100vw,560px);padding:25px 16px 34px;text-align:center;background:linear-gradient(180deg,#21150f,#160f0c);border-top:1px solid #b88c4e;box-shadow:0 -5px 22px #0005}
+.engaged-title{margin:0 0 18px;color:#f2d49b;font-family:'Great Vibes',cursive;font-size:clamp(38px,9vw,48px);font-weight:400;text-shadow:0 0 8px #d9ae62,0 2px 4px #000}
+.engaged-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.engaged-unit{padding:12px 4px;border:1px solid #8e6938;border-radius:10px;background:linear-gradient(180deg,#2b1b11,#1b110c);box-shadow:0 0 10px #d9ae6233}
+.engaged-value{font-size:clamp(22px,6vw,32px);font-weight:bold;color:#fff0d2;font-variant-numeric:tabular-nums}
+.engaged-label{margin-top:5px;font-size:10px;letter-spacing:.12em;color:#e6c68d}
+@media(min-width:561px){.engaged-counter{border:1px solid #b88c4e;border-top:0}}
+</style>
+
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -332,6 +344,19 @@ body{display:flex;justify-content:center;align-items:flex-start}
 <div class="unit"><div class="value" id="seconds">--</div><div class="label">SECONDS</div></div>
 </section>
 </main>
+
+<section class="engaged-counter" aria-label="Engaged counter">
+<h2 class="engaged-title">Engaged</h2>
+<div class="engaged-grid">
+<div class="engaged-unit"><div class="engaged-value" id="eng-years">0</div><div class="engaged-label">YEARS</div></div>
+<div class="engaged-unit"><div class="engaged-value" id="eng-months">0</div><div class="engaged-label">MONTHS</div></div>
+<div class="engaged-unit"><div class="engaged-value" id="eng-days">0</div><div class="engaged-label">DAYS</div></div>
+<div class="engaged-unit"><div class="engaged-value" id="eng-hours">00</div><div class="engaged-label">HOURS</div></div>
+<div class="engaged-unit"><div class="engaged-value" id="eng-minutes">00</div><div class="engaged-label">MINUTES</div></div>
+<div class="engaged-unit"><div class="engaged-value" id="eng-seconds">00</div><div class="engaged-label">SECONDS</div></div>
+</div>
+</section>
+
 <button class="install" id="install" hidden>Install Nikah Countdown</button>
 <script>
 const target=new Date(2027,3,29,0,0,0,0).getTime();
@@ -348,6 +373,30 @@ function update(){
  el('seconds').textContent=String(s).padStart(2,'0');
 }
 update();setInterval(update,1000);
+
+const engagedStart=Date.UTC(2026,7,15,0,0,0);
+function addMonthsClamped(date,months){
+ const year=date.getUTCFullYear(),month=date.getUTCMonth()+months,day=date.getUTCDate();
+ const first=new Date(Date.UTC(year,month,1,date.getUTCHours(),date.getUTCMinutes(),date.getUTCSeconds()));
+ const lastDay=new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,0)).getUTCDate();
+ first.setUTCDate(Math.min(day,lastDay));
+ return first;
+}
+function updateEngaged(){
+ const now=new Date(Date.now()+330*60000);
+ const current=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds());
+ let cursor=new Date(engagedStart),years=0,months=0;
+ while(addMonthsClamped(cursor,12).getTime()<=current){cursor=addMonthsClamped(cursor,12);years++;}
+ while(addMonthsClamped(cursor,1).getTime()<=current){cursor=addMonthsClamped(cursor,1);months++;}
+ let remaining=current-cursor.getTime();
+ const days=Math.floor(remaining/86400000);cursor=new Date(cursor.getTime()+days*86400000);remaining=current-cursor.getTime();
+ const hours=Math.floor(remaining/3600000);remaining%=3600000;
+ const minutes=Math.floor(remaining/60000);const seconds=Math.floor((remaining%60000)/1000);
+ const values={years,months,days,hours,minutes,seconds};
+ Object.entries(values).forEach(([key,value])=>{const node=el('eng-'+key);if(node)node.textContent=key==='hours'||key==='minutes'||key==='seconds'?String(value).padStart(2,'0'):value.toLocaleString();});
+}
+updateEngaged();setInterval(updateEngaged,1000);
+
 const sparkleLayer=el('sparkles');
 const sparklePositions=[
  [9,17],[22,29],[38,13],[55,23],[73,15],[89,32],[14,46],[31,56],
