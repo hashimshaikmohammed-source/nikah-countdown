@@ -194,6 +194,42 @@ body{display:flex;justify-content:center;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
 </style>
+
+<style id="nikah-matching-gold-v18">
+/* Match the couple names to the poster's Nikah gold: bright, metallic-looking and sharply outlined */
+.couple-names{
+  color:#f4c34f!important;
+  -webkit-text-fill-color:#f4c34f!important;
+  background:none!important;
+  background-image:none!important;
+  background-clip:border-box!important;
+  -webkit-background-clip:border-box!important;
+  -webkit-text-stroke:1.45px #080503!important;
+  paint-order:stroke fill!important;
+  text-shadow:
+    0 -1px 0 #fff8d9,
+    0 1px 0 #ffe7a0,
+    0 2px 0 #bd801c,
+    0 3px 1px #71450d,
+    0 4px 3px #000,
+    0 0 7px #ffe28a,
+    0 0 13px #d99a2b!important;
+  filter:drop-shadow(0 3px 3px #000)!important;
+  animation:nikahMatchedGoldGlow 2.6s ease-in-out infinite alternate!important;
+}
+.couple-names::before,.couple-names::after{
+  color:#f4c34f!important;
+  -webkit-text-fill-color:#f4c34f!important;
+  -webkit-text-stroke:1px #080503!important;
+  text-shadow:0 -1px 0 #fff8d9,0 1px 0 #bd801c,0 0 9px #ffe28a!important;
+}
+@keyframes nikahMatchedGoldGlow{
+  from{filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 6px #d99a2b)}
+  to{filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 13px #ffe28a)}
+}
+@media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
+</style>
+
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
