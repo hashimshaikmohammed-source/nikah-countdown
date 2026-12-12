@@ -369,7 +369,8 @@ body{flex-direction:column;align-items:center}
 <div class="greeted-unit"><div class="greeted-value" id="greet-hours">00</div><div class="greeted-label">HOURS</div></div>
 <div class="greeted-unit"><div class="greeted-value" id="greet-minutes">00</div><div class="greeted-label">MINUTES</div></div>
 <div class="greeted-unit"><div class="greeted-value" id="greet-seconds">00</div><div class="greeted-label">SECONDS</div></div>
-</div></section>\n<button class="install" id="install" hidden>Install Nikah Countdown</button>
+</div></section>
+<button class="install" id="install" hidden>Install Nikah Countdown</button>
 <script>
 const target=new Date(2027,3,29,0,0,0,0).getTime();
 const el=id=>document.getElementById(id);
@@ -407,7 +408,8 @@ function updateEngaged(){
  const values={years,months,days,hours,minutes,seconds};
  Object.entries(values).forEach(([key,value])=>{const node=el('eng-'+key);if(node)node.textContent=key==='hours'||key==='minutes'||key==='seconds'?String(value).padStart(2,'0'):value.toLocaleString();});
 }
-updateEngaged();setInterval(updateEngaged,1000);\nconst greetedStart=Date.UTC(2026,7,30,0,0,0);
+updateEngaged();setInterval(updateEngaged,1000);
+const greetedStart=Date.UTC(2026,7,30,0,0,0);
 function updateGreeted(){
  const now=new Date(Date.now()+330*60000);
  const current=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds());
