@@ -322,12 +322,15 @@ body{display:flex;justify-content:center;align-items:flex-start}
 
 <style id="engaged-counter-style">
 body{flex-direction:column;align-items:center}
-.engaged-counter{width:min(100vw,560px);padding:25px 16px 34px;text-align:center;background:linear-gradient(180deg,rgba(22,15,12,.76),rgba(22,15,12,.88)),url('wedding-poster.jpg') center 68%/cover no-repeat;border-top:1px solid #b88c4e;box-shadow:0 -5px 22px #0005;position:relative;isolation:isolate}
-.engaged-title{margin:0 0 18px;color:#f2d49b;font-family:'Great Vibes',cursive;font-size:clamp(38px,9vw,48px);font-weight:400;text-shadow:0 0 8px #d9ae62,0 2px 4px #000}
-.engaged-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.engaged-unit{padding:12px 4px;border:1px solid #8e6938;border-radius:10px;background:linear-gradient(180deg,#2b1b11,#1b110c);box-shadow:0 0 10px #d9ae6233}
-.engaged-value{font-size:clamp(22px,6vw,32px);font-weight:bold;color:#fff0d2;font-variant-numeric:tabular-nums}
-.engaged-label{margin-top:5px;font-size:10px;letter-spacing:.12em;color:#e6c68d}
+.engaged-counter,.greeted-counter{width:min(100vw,560px);padding:25px 16px 34px;text-align:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 5%,rgba(255,245,215,.92),transparent 42%),radial-gradient(ellipse at 0% 65%,rgba(222,153,123,.48),transparent 36%),radial-gradient(ellipse at 100% 65%,rgba(222,153,123,.48),transparent 36%),linear-gradient(180deg,#f5dfc7 0%,#d7a77e 45%,#8d573d 100%);border-top:2px solid #e8c27f;box-shadow:0 -5px 22px #0005}
+.engaged-counter::before,.greeted-counter::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.75;background:radial-gradient(ellipse at 8% 0%,#fff0d7 0 4%,transparent 4.5%),radial-gradient(ellipse at 20% 0%,#d99a83 0 3%,transparent 3.5%),radial-gradient(ellipse at 35% 0%,#fff0d7 0 4%,transparent 4.5%),radial-gradient(ellipse at 65% 0%,#fff0d7 0 4%,transparent 4.5%),radial-gradient(ellipse at 80% 0%,#d99a83 0 3%,transparent 3.5%),radial-gradient(ellipse at 92% 0%,#fff0d7 0 4%,transparent 4.5%),repeating-linear-gradient(90deg,transparent 0 9%,rgba(255,247,224,.15) 9.3% 9.7%,transparent 10% 20%)}
+.engaged-counter::after,.greeted-counter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(90deg,transparent,#ffe6ad,transparent);opacity:.6;z-index:-1}
+.greeted-counter{border-top:1px solid #f0d39a}
+.engaged-title,.greeted-title{margin:0 0 18px;color:#f2d49b;font-family:'Great Vibes',cursive;font-size:clamp(38px,9vw,48px);font-weight:400;text-shadow:0 0 8px #d9ae62,0 2px 4px #000}
+.engaged-grid,.greeted-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.engaged-unit,.greeted-unit{padding:12px 4px;border:1px solid #8e6938;border-radius:10px;background:linear-gradient(180deg,#2b1b11,#1b110c);box-shadow:0 0 10px #d9ae6233}
+.engaged-value,.greeted-value{font-size:clamp(22px,6vw,32px);font-weight:bold;color:#fff0d2;font-variant-numeric:tabular-nums}
+.engaged-label,.greeted-label{margin-top:5px;font-size:10px;letter-spacing:.12em;color:#e6c68d}
 @media(min-width:561px){.engaged-counter{border:1px solid #b88c4e;border-top:0}}
 </style>
 
@@ -357,7 +360,16 @@ body{flex-direction:column;align-items:center}
 </div>
 </section>
 
-<button class="install" id="install" hidden>Install Nikah Countdown</button>
+<section class="greeted-counter" aria-label="First Greeted counter">
+<h2 class="greeted-title">First Greeted</h2>
+<div class="greeted-grid">
+<div class="greeted-unit"><div class="greeted-value" id="greet-years">0</div><div class="greeted-label">YEARS</div></div>
+<div class="greeted-unit"><div class="greeted-value" id="greet-months">0</div><div class="greeted-label">MONTHS</div></div>
+<div class="greeted-unit"><div class="greeted-value" id="greet-days">0</div><div class="greeted-label">DAYS</div></div>
+<div class="greeted-unit"><div class="greeted-value" id="greet-hours">00</div><div class="greeted-label">HOURS</div></div>
+<div class="greeted-unit"><div class="greeted-value" id="greet-minutes">00</div><div class="greeted-label">MINUTES</div></div>
+<div class="greeted-unit"><div class="greeted-value" id="greet-seconds">00</div><div class="greeted-label">SECONDS</div></div>
+</div></section>\n<button class="install" id="install" hidden>Install Nikah Countdown</button>
 <script>
 const target=new Date(2027,3,29,0,0,0,0).getTime();
 const el=id=>document.getElementById(id);
@@ -395,7 +407,22 @@ function updateEngaged(){
  const values={years,months,days,hours,minutes,seconds};
  Object.entries(values).forEach(([key,value])=>{const node=el('eng-'+key);if(node)node.textContent=key==='hours'||key==='minutes'||key==='seconds'?String(value).padStart(2,'0'):value.toLocaleString();});
 }
-updateEngaged();setInterval(updateEngaged,1000);
+updateEngaged();setInterval(updateEngaged,1000);\nconst greetedStart=Date.UTC(2026,7,30,0,0,0);
+function updateGreeted(){
+ const now=new Date(Date.now()+330*60000);
+ const current=Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours(),now.getUTCMinutes(),now.getUTCSeconds());
+ let cursor=new Date(greetedStart),years=0,months=0;
+ while(addMonthsClamped(cursor,12).getTime()<=current){cursor=addMonthsClamped(cursor,12);years++;}
+ while(addMonthsClamped(cursor,1).getTime()<=current){cursor=addMonthsClamped(cursor,1);months++;}
+ let remaining=current-cursor.getTime();
+ const days=Math.floor(remaining/86400000);cursor=new Date(cursor.getTime()+days*86400000);remaining=current-cursor.getTime();
+ const hours=Math.floor(remaining/3600000);remaining%=3600000;
+ const minutes=Math.floor(remaining/60000);const seconds=Math.floor((remaining%60000)/1000);
+ const values={years,months,days,hours,minutes,seconds};
+ Object.entries(values).forEach(([key,value])=>{const node=el('greet-'+key);if(node)node.textContent=key==='hours'||key==='minutes'||key==='seconds'?String(value).padStart(2,'0'):value.toLocaleString();});
+}
+updateGreeted();setInterval(updateGreeted,1000);
+
 
 const sparkleLayer=el('sparkles');
 const sparklePositions=[
