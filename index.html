@@ -162,6 +162,38 @@ body{display:flex;justify-content:center;align-items:flex-start}
 @media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
 
 </style>
+<style id="final-metallic-gold-fix">
+/* Reliable metallic gold lettering: solid gold fill, never transparent text */
+.couple-names{
+  color:#f7c84a!important;
+  -webkit-text-fill-color:#f7c84a!important;
+  background:none!important;
+  background-image:none!important;
+  -webkit-background-clip:border-box!important;
+  background-clip:border-box!important;
+  -webkit-text-stroke:1.7px #080503!important;
+  paint-order:stroke fill!important;
+  text-shadow:
+    0 -1px 0 #fff5c4,
+    0 1px 0 #a56812,
+    0 2px 1px #5b3508,
+    0 3px 3px #000,
+    0 0 5px #ffe28a,
+    0 0 11px #e5a52b!important;
+  filter:drop-shadow(0 3px 3px #000)!important;
+  animation:metallicGoldPulse 2.5s ease-in-out infinite alternate!important;
+}
+.couple-names::before,.couple-names::after{
+  color:#f7c84a!important;
+  -webkit-text-fill-color:#f7c84a!important;
+  -webkit-text-stroke:1px #080503!important;
+}
+@keyframes metallicGoldPulse{
+  from{filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 5px #d99520)}
+  to{filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 13px #ffe28a)}
+}
+@media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
