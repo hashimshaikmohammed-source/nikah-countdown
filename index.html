@@ -9,7 +9,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Berkshire+Swash&family=Great+Vibes&display=swap" rel="stylesheet">
 <title>Time Left For Our Nikah</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#160f0c;color:#fff0d2;font-family:Georgia,'Times New Roman',serif}
@@ -227,6 +227,45 @@ body{display:flex;justify-content:center;align-items:flex-start}
   from{filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 6px #d99a2b)}
   to{filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 13px #ffe28a)}
 }
+@media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
+</style>
+
+
+<style id="nikah-calligraphy-match-v19">
+/* Elegant calligraphy to echo the Nikah title printed on the poster */
+.couple-names{
+  font-family:'Great Vibes',cursive!important;
+  font-size:clamp(43px,10.5vw,59px)!important;
+  font-weight:400!important;
+  letter-spacing:0!important;
+  line-height:1.12!important;
+  color:#f6d69a!important;
+  -webkit-text-fill-color:#f6d69a!important;
+  background:none!important;
+  background-image:none!important;
+  -webkit-text-stroke:.45px #5b3515!important;
+  paint-order:stroke fill!important;
+  text-shadow:
+    0 1px 0 #fff0c7,
+    0 2px 2px #6f461e,
+    0 3px 4px #0009,
+    0 0 7px #f8dca5,
+    0 0 13px #c58b43!important;
+  filter:drop-shadow(0 2px 3px #0009)!important;
+  animation:nikahScriptGlow 3s ease-in-out infinite alternate!important;
+}
+.couple-names::before,.couple-names::after{
+  color:#f6d69a!important;
+  -webkit-text-fill-color:#f6d69a!important;
+  -webkit-text-stroke:.35px #5b3515!important;
+  font-size:.36em!important;
+  text-shadow:0 0 5px #f8dca5,0 0 10px #c58b43!important;
+}
+@keyframes nikahScriptGlow{
+  from{filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 5px #c58b43)}
+  to{filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 11px #f8dca5)}
+}
+@media(max-width:360px){.couple-names{font-size:clamp(38px,9.7vw,46px)!important}}
 @media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
 </style>
 
