@@ -609,6 +609,32 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 }
 </style>
 
+<style id="alhamdulillah-footer-style">
+.alhamdulillah-footer{
+ position:relative;z-index:6;
+ margin:17px auto 0;
+ width:max-content;max-width:92%;
+ color:#f8dda4;
+ font-family:'Great Vibes',cursive;
+ font-size:clamp(25px,7vw,37px);
+ line-height:1.25;
+ text-align:center;
+ letter-spacing:.025em;
+ text-shadow:0 1px 0 #fff1c8,0 2px 2px #71451b,0 3px 5px #160b05,
+ 0 0 9px #ffe5a7,0 0 18px #d99b43;
+ filter:drop-shadow(0 2px 4px #0008);
+}
+.alhamdulillah-footer span{
+ display:inline-block;margin-left:5px;
+ color:#fff0bd;font: .55em Georgia,serif;
+ text-shadow:0 0 8px #fff0bd,0 0 15px #d99b43;
+}
+.app>.alhamdulillah-footer{
+ position:absolute;left:3%;right:3%;bottom:1.3%;margin:0 auto;
+}
+.engaged-counter>.alhamdulillah-footer,
+.greeted-counter>.alhamdulillah-footer{margin-top:17px}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -626,6 +652,7 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 </section>
 <div class="nikah-date-plaque"><span class="date-icon">▦</span> 29<sup>th</sup> APR 2027</div>
 <p class="nikah-blessing">May Allah make our Nikah easy,<br>blessed and fill our lives with barakah. Ameen ♡</p>
+<div class="alhamdulillah-footer">Alhamdulillah <span>✦</span></div>
 </main>
 
 <section class="engaged-counter" aria-label="Engaged counter">
@@ -639,6 +666,7 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 </div>
 <div class="event-date"><span class="date-icon">▦</span> 15<sup>th</sup> AUG 2026</div>
 <p class="memory-blessing">May Allah bless our journey with love, happiness and barakah. Ameen ♡</p>
+<div class="alhamdulillah-footer">Alhamdulillah <span>✦</span></div>
 </section>
 
 <section class="greeted-counter" aria-label="First Greeted counter">
@@ -652,6 +680,7 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 </div>
 <div class="event-date"><span class="date-icon">▦</span> 30<sup>th</sup> AUG 2026</div>
 <p class="memory-blessing">May Allah bless our journey with love, happiness and barakah. Ameen ♡</p>
+<div class="alhamdulillah-footer">Alhamdulillah <span>✦</span></div>
 </section>
 <button class="install" id="install" hidden>Install Nikah Countdown</button>
 <script>
