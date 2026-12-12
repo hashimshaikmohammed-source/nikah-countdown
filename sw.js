@@ -1,4 +1,4 @@
-const CACHE='nikah-back-view-v11';
+const CACHE='nikah-back-view-v12';
 const ASSETS=[
   './',
   './index.html',
