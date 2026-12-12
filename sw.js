@@ -1,12 +1,11 @@
-const CACHE='nikah-back-view-v5';
+const CACHE='nikah-back-view-v6';
 const ASSETS=[
   './',
   './index.html',
   './manifest.json',
   './wedding-poster.jpg',
   './icon-192.png',
-  './icon-512.png',
-  './music.mp3'
+  './icon-512.png'
 ];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)));
