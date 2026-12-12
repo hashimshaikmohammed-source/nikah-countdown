@@ -204,3 +204,38 @@ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWork
 }
 @media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
 </style>
+
+<style>
+
+
+/* Glitter-gold lettering with a crisp black edge for separation from the poster */
+.couple-names{
+  background-image:linear-gradient(108deg,
+    #8b5a12 0%,#f7d778 13%,#fff7c9 21%,#c88b24 31%,
+    #ffeaa0 43%,#a96b16 53%,#fff4bf 65%,#d69a2e 76%,
+    #fff0a6 88%,#8b5a12 100%)!important;
+  background-size:240% 100%!important;
+  background-position:0% 50%;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:1.8px #080503!important;
+  paint-order:stroke fill;
+  text-shadow:0 2px 2px #000,0 0 4px #fff2b8,0 0 10px #f2bd4d,0 0 20px #d58a20!important;
+  filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 7px #e8ad3d)!important;
+  animation:glitterGoldSweep 3.2s linear infinite!important;
+}
+.couple-names::before,.couple-names::after{
+  color:#ffe7a0!important;
+  -webkit-text-fill-color:#ffe7a0!important;
+  -webkit-text-stroke:1px #080503!important;
+  text-shadow:0 0 5px #fff1b8,0 0 12px #e8ad3d,0 0 20px #b8741d!important;
+}
+@keyframes glitterGoldSweep{
+  0%{background-position:0% 50%;filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 5px #d58a20)}
+  50%{background-position:100% 50%;filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 12px #ffe69a)}
+  100%{background-position:200% 50%;filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 5px #d58a20)}
+}
+@media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
+
+</style>
