@@ -564,6 +564,50 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
  .nikah-title,.engaged-title,.greeted-title{animation:none!important}
 }
 </style>
+<style id="cinematic-gold-sparkle-upgrade">
+/* Softer, richer ambient light and floating gold dust; countdown digits stay still */
+.sparkle-layer{z-index:5!important;overflow:hidden!important}
+.sparkle{
+ font-size:clamp(13px,3.8vw,23px)!important;
+ text-shadow:0 0 4px #fffbe8,0 0 10px #fff0b5,0 0 20px #ffd36e,0 0 34px #d18b30!important;
+ animation-duration:calc(var(--duration,5s) * 1.25)!important;
+ will-change:transform,opacity;
+}
+.sparkle:nth-child(5n){font-size:clamp(6px,1.8vw,11px)!important;color:#fffdf0!important;text-shadow:0 0 7px #fff,0 0 15px #ffe39a,0 0 25px #e6ae4d!important}
+.sparkle:nth-child(7n){animation-name:softTwinkle!important}
+@keyframes softTwinkle{
+ 0%,100%{opacity:0;transform:translate3d(0,15px,0) scale(.35) rotate(0)}
+ 25%{opacity:.95;transform:translate3d(3px,0,0) scale(1.05) rotate(45deg)}
+ 55%{opacity:.35;transform:translate3d(-3px,-18px,0) scale(.7) rotate(90deg)}
+ 80%{opacity:.9;transform:translate3d(4px,-35px,0) scale(1.15) rotate(135deg)}
+}
+.app::after,.engaged-counter::after,.greeted-counter::after{
+ pointer-events:none;
+}
+.app,.engaged-counter,.greeted-counter{isolation:isolate}
+.app::before,.ceremony-shine{
+ background-size:260% 100%!important;
+ animation:gentleGoldenLight 10s ease-in-out infinite!important;
+}
+@keyframes gentleGoldenLight{
+ 0%,15%{background-position:130% 0;opacity:.55}
+ 55%{opacity:1}
+ 85%,100%{background-position:-130% 0;opacity:.65}
+}
+.nikah-title,.engaged-title,.greeted-title{
+ text-shadow:0 1px 0 #fff8df,0 2px 2px #6f461e,0 3px 4px #0009,
+ 0 0 8px #fff0bd,0 0 16px #f8dca5,0 0 27px #c58b43!important;
+}
+.nikah-title,.engaged-title,.greeted-title,.couple-names{
+ filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 8px #e8bd70)!important;
+}
+.live-countdown,.memory-countdown{
+ box-shadow:0 0 12px #fff0c2aa,0 0 28px #d99b3e99,0 7px 24px #000b!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .sparkle,.app::before,.ceremony-shine{animation:none!important}
+}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -648,9 +692,11 @@ updateGreeted();setInterval(updateGreeted,1000);
 const sparkleLayer=el('sparkles');
 const sparklePositions=[
  [9,17],[22,29],[38,13],[55,23],[73,15],[89,32],[14,46],[31,56],
- [48,43],[67,52],[84,61],[7,72],[25,82],[44,75],[62,87],[79,78],[93,88],[52,94]
+ [48,43],[67,52],[84,61],[7,72],[25,82],[44,75],[62,87],[79,78],[93,88],[52,94],
+ [5,11],[17,38],[29,8],[41,33],[58,9],[70,37],[82,18],[96,49],
+ [12,63],[35,69],[57,61],[75,72],[90,78],[20,91],[48,88],[68,94]
 ];
-function addSparkles(layer,count=18){
+function addSparkles(layer,count=34){
  if(!layer)return;
  sparklePositions.slice(0,count).forEach(([x,y],i)=>{
   const star=document.createElement('span');
