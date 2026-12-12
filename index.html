@@ -328,6 +328,7 @@ body{flex-direction:column;align-items:center}
 .greeted-counter{border-top:1px solid #f0d39a}
 .engaged-title,.greeted-title{margin:0 0 18px;color:#f2d49b;font-family:'Great Vibes',cursive;font-size:clamp(38px,9vw,48px);font-weight:400;text-shadow:0 0 8px #d9ae62,0 2px 4px #000}
 .engaged-grid,.greeted-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.event-date{display:inline-block;margin:-7px auto 18px;padding:8px 22px;border:2px solid #d9ae62;border-radius:14px;background:linear-gradient(180deg,rgba(22,13,8,.98),rgba(43,25,13,.98));box-shadow:0 0 10px #f4d28b77,0 0 18px #d99b3e66,0 4px 12px #0008;color:#fff0d2;font-family:Georgia,serif;font-size:clamp(13px,3.5vw,16px);font-weight:bold;letter-spacing:.04em;text-shadow:0 1px 2px #000;font-variant-numeric:tabular-nums}
 .engaged-unit,.greeted-unit{padding:12px 4px;border:1px solid #8e6938;border-radius:10px;background:linear-gradient(180deg,#2b1b11,#1b110c);box-shadow:0 0 10px #d9ae6233}
 .engaged-value,.greeted-value{font-size:clamp(22px,6vw,32px);font-weight:bold;color:#fff0d2;font-variant-numeric:tabular-nums}
 .engaged-label,.greeted-label{margin-top:5px;font-size:10px;letter-spacing:.12em;color:#e6c68d}
@@ -350,6 +351,7 @@ body{flex-direction:column;align-items:center}
 
 <section class="engaged-counter" aria-label="Engaged counter">
 <h2 class="engaged-title">Engaged</h2>
+<div class="event-date">15th August 2026</div>
 <div class="engaged-grid">
 <div class="engaged-unit"><div class="engaged-value" id="eng-years">0</div><div class="engaged-label">YEARS</div></div>
 <div class="engaged-unit"><div class="engaged-value" id="eng-months">0</div><div class="engaged-label">MONTHS</div></div>
@@ -362,6 +364,7 @@ body{flex-direction:column;align-items:center}
 
 <section class="greeted-counter" aria-label="First Greeted counter">
 <h2 class="greeted-title">First Greeted</h2>
+<div class="event-date">30th August 2026</div>
 <div class="greeted-grid">
 <div class="greeted-unit"><div class="greeted-value" id="greet-years">0</div><div class="greeted-label">YEARS</div></div>
 <div class="greeted-unit"><div class="greeted-value" id="greet-months">0</div><div class="greeted-label">MONTHS</div></div>
