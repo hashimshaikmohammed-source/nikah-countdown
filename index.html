@@ -526,6 +526,44 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
  .engaged-counter .event-date,.greeted-counter .event-date{width:94%!important;padding:12px 5px!important;font-size:clamp(17px,4.8vw,20px)!important}
 }
 </style>
+<style id="matching-calligraphy-headers">
+/* One shared calligraphy style for Nikah, Engaged and First Greeted */
+.nikah-title,.engaged-title,.greeted-title{
+ font-family:'Great Vibes',cursive!important;
+ font-style:normal!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+ line-height:1.12!important;
+ color:#f6d69a!important;
+ -webkit-text-fill-color:#f6d69a!important;
+ -webkit-text-stroke:.45px #5b3515!important;
+ paint-order:stroke fill!important;
+ text-shadow:
+  0 1px 0 #fff0c7,
+  0 2px 2px #6f461e,
+  0 3px 4px #0009,
+  0 0 7px #f8dca5,
+  0 0 13px #c58b43!important;
+ filter:drop-shadow(0 2px 3px #0009)!important;
+}
+.nikah-title{font-size:clamp(58px,15vw,82px)!important}
+.engaged-title,.greeted-title{
+ font-size:clamp(52px,13vw,72px)!important;
+ margin:0!important;
+ animation:sharedHeaderGoldGlow 3s ease-in-out infinite alternate!important;
+}
+.nikah-title{animation:sharedHeaderGoldGlow 3s ease-in-out infinite alternate!important}
+@keyframes sharedHeaderGoldGlow{
+ from{filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 5px #c58b43)}
+ to{filter:drop-shadow(0 2px 3px #0009) drop-shadow(0 0 12px #f8dca5)}
+}
+@media(max-width:380px){
+ .engaged-title,.greeted-title{font-size:clamp(44px,12vw,54px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .nikah-title,.engaged-title,.greeted-title{animation:none!important}
+}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
