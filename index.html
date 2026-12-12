@@ -120,6 +120,48 @@ body{display:flex;justify-content:center;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
 </style>
+<style>
+
+/* Final Nikah-inspired metallic gold treatment: vivid gold, sharp black edge, no capsule */
+.couple-names{
+  position:absolute!important;
+  left:1%!important;right:1%!important;
+  font-family:'Berkshire Swash',Georgia,serif!important;
+  font-size:clamp(27px,7.4vw,44px)!important;
+  font-weight:400!important;
+  letter-spacing:.015em!important;
+  line-height:1.25!important;
+  white-space:nowrap!important;
+  background:linear-gradient(180deg,
+    #fff9d9 0%,#ffeaa0 12%,#f6c84d 25%,#b97913 39%,
+    #ffdf70 51%,#fff4bd 61%,#d99b24 73%,#fff0a2 86%,#a96810 100%)!important;
+  background-size:100% 220%!important;
+  background-position:50% 0%!important;
+  background-clip:text!important;
+  -webkit-background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:2px #080503!important;
+  paint-order:stroke fill!important;
+  text-shadow:0 2px 1px #000,0 0 2px #fff8d8,0 0 8px #ffd45c,0 0 18px #e5a52b,0 0 30px #b97718!important;
+  filter:drop-shadow(0 3px 3px #000)!important;
+  background-color:transparent!important;
+  border:0!important;border-radius:0!important;padding:0!important;
+  box-shadow:none!important;
+  animation:nikahGoldShine 2.8s ease-in-out infinite!important;
+}
+.couple-names::before,.couple-names::after{
+  color:#ffe7a0!important;-webkit-text-fill-color:#ffe7a0!important;
+  -webkit-text-stroke:1.2px #080503!important;
+  text-shadow:0 0 4px #fff8d8,0 0 12px #f4bd42,0 0 22px #b97718!important;
+}
+@keyframes nikahGoldShine{
+  0%,100%{background-position:50% 0%;filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 7px #d99520)}
+  50%{background-position:50% 100%;filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 17px #ffe68a)}
+}
+@media(max-width:360px){.couple-names{font-size:clamp(20px,6.1vw,25px)!important;-webkit-text-stroke:1.5px #080503!important}}
+@media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
+
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -168,74 +210,3 @@ el('install').addEventListener('click',async()=>{if(!deferred)return;deferred.pr
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 </script>
 </body></html>
-<style>
-/* English couple names styled to echo ornate Nikah wedding lettering */
-.couple-names{
-  font-family:'Berkshire Swash','Cinzel Decorative',Georgia,serif;
-  font-size:clamp(25px,7vw,41px);
-  font-weight:400;
-  letter-spacing:.005em;
-  line-height:1.28;
-  color:#fff0c8;
-  -webkit-text-fill-color:#fff0c8;
-  -webkit-text-stroke:.45px #704318;
-  text-shadow:0 2px 2px #170b05,0 0 4px #fff8df,0 0 11px #ffe5a2,0 0 23px #e4aa4d,0 0 34px #a96520;
-  background:linear-gradient(180deg,rgba(20,10,5,.9),rgba(47,27,12,.86));
-  border:1px solid #f3d18b;
-  border-radius:999px;
-  padding:.13em .18em .2em;
-  box-shadow:0 0 0 2px #70451d,0 4px 16px #000c,0 0 22px #e9b85d99,inset 0 1px 7px #fff2ce55;
-  animation:nikahLetterGlow 2.5s ease-in-out infinite alternate;
-}
-.couple-names::before,.couple-names::after{
-  font-family:Georgia,serif;
-  font-size:.4em;
-  margin:0 .5em;
-  color:#ffe9b7;
-  -webkit-text-fill-color:#ffe9b7;
-}
-@keyframes nikahLetterGlow{
-  from{filter:drop-shadow(0 2px 4px #000b);box-shadow:0 0 0 2px #70451d,0 4px 16px #000c,0 0 13px #e9b85d77,inset 0 1px 7px #fff2ce55}
-  to{filter:drop-shadow(0 2px 6px #000b);box-shadow:0 0 0 2px #956225,0 4px 18px #000c,0 0 27px #ffe0aacc,inset 0 1px 9px #fff2ce88}
-}
-@media(max-width:360px){
-  .couple-names{font-size:clamp(20px,6.1vw,25px);padding:.18em .06em}
-  .couple-names::before,.couple-names::after{margin:0 .22em}
-}
-@media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
-</style>
-
-<style>
-
-
-/* Glitter-gold lettering with a crisp black edge for separation from the poster */
-.couple-names{
-  background-image:linear-gradient(108deg,
-    #8b5a12 0%,#f7d778 13%,#fff7c9 21%,#c88b24 31%,
-    #ffeaa0 43%,#a96b16 53%,#fff4bf 65%,#d69a2e 76%,
-    #fff0a6 88%,#8b5a12 100%)!important;
-  background-size:240% 100%!important;
-  background-position:0% 50%;
-  background-clip:text!important;
-  -webkit-background-clip:text!important;
-  -webkit-text-fill-color:transparent!important;
-  -webkit-text-stroke:1.8px #080503!important;
-  paint-order:stroke fill;
-  text-shadow:0 2px 2px #000,0 0 4px #fff2b8,0 0 10px #f2bd4d,0 0 20px #d58a20!important;
-  filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 7px #e8ad3d)!important;
-  animation:glitterGoldSweep 3.2s linear infinite!important;
-}
-.couple-names::before,.couple-names::after{
-  color:#ffe7a0!important;
-  -webkit-text-fill-color:#ffe7a0!important;
-  -webkit-text-stroke:1px #080503!important;
-  text-shadow:0 0 5px #fff1b8,0 0 12px #e8ad3d,0 0 20px #b8741d!important;
-}
-@keyframes glitterGoldSweep{
-  0%{background-position:0% 50%;filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 5px #d58a20)}
-  50%{background-position:100% 50%;filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 12px #ffe69a)}
-  100%{background-position:200% 50%;filter:drop-shadow(0 3px 3px #000) drop-shadow(0 0 5px #d58a20)}
-}
-@media(prefers-reduced-motion:reduce){.couple-names{animation:none!important}}
-
-</style>
