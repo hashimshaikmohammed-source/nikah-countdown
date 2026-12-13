@@ -651,6 +651,36 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 }
 @media(prefers-reduced-motion:reduce){.heart-rain-heart{animation-duration:1.2s!important}}
 </style>
+<style id="nikah-heart-rain-click-fix">
+/* The Nikah plaque was inheriting pointer-events:none from the opening text group. */
+.app{position:relative!important;isolation:isolate}
+.nikah-date-plaque,.engaged-counter .event-date,.greeted-counter .event-date{
+ pointer-events:auto!important;cursor:pointer!important;position:relative;z-index:12!important;
+}
+.heart-rain-trigger{pointer-events:auto!important;cursor:pointer!important;position:relative;z-index:14!important;padding:0 5px;touch-action:manipulation}
+.heart-rain-layer{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;pointer-events:none!important;z-index:30!important;
+}
+.heart-rain-heart{
+ position:absolute!important;top:-45px!important;left:var(--heart-x)!important;
+ font-size:var(--heart-size)!important;line-height:1!important;opacity:0;
+ color:#ff4778!important;
+ text-shadow:0 0 5px #fff4fa,0 0 11px #ff9fbd,0 0 21px #ff3975,0 2px 4px #6b102b!important;
+ animation:heartRainFall var(--heart-duration) cubic-bezier(.18,.62,.32,1) var(--heart-delay,0s) forwards!important;
+ will-change:transform,opacity;
+}
+.heart-rain-sparkle{
+ color:#ffe8a3!important;
+ text-shadow:0 0 5px #fff,0 0 12px #fff0ad,0 0 23px #ffc64c,0 0 34px #e49b32!important;
+}
+@keyframes heartRainFall{
+ 0%{transform:translate3d(0,-18px,0) rotate(-18deg) scale(.35);opacity:0}
+ 12%{opacity:1}
+ 78%{opacity:.95}
+ 100%{transform:translate3d(var(--heart-drift),110vh,0) rotate(var(--heart-rotate)) scale(1.12);opacity:0}
+}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -765,24 +795,31 @@ function showerHearts(trigger){
  const host=trigger.closest('.app,.engaged-counter,.greeted-counter');
  if(!host)return;
  let layer=host.querySelector('.heart-rain-layer');
- if(!layer){layer=document.createElement('div');layer.className='heart-rain-layer';layer.setAttribute('aria-hidden','true');host.appendChild(layer);}
- const hearts=['♥','❤','♡','💕','💗'];
- for(let i=0;i<34;i++){
-  const heart=document.createElement('span');
-  heart.className='heart-rain-heart';
-  heart.textContent=hearts[i%hearts.length];
-  heart.style.setProperty('--heart-x',(Math.random()*96)+'%');
-  heart.style.setProperty('--heart-size',(14+Math.random()*22)+'px');
-  heart.style.setProperty('--heart-duration',(2.1+Math.random()*1.7)+'s');
-  heart.style.setProperty('--heart-drift',((Math.random()-.5)*130)+'px');
-  heart.style.setProperty('--heart-rotate',((Math.random()-.5)*100)+'deg');
-  heart.addEventListener('animationend',()=>heart.remove(),{once:true});
-  layer.appendChild(heart);
+ if(!layer){
+  layer=document.createElement('div');
+  layer.className='heart-rain-layer';
+  layer.setAttribute('aria-hidden','true');
+  host.appendChild(layer);
+ }
+ const symbols=['♥','❤','💕','💗','♡','✨','✦','✧','💖','⋆'];
+ for(let i=0;i<58;i++){
+  const particle=document.createElement('span');
+  const isSparkle=[5,6,7,9].includes(i%symbols.length);
+  particle.className=isSparkle?'heart-rain-heart heart-rain-sparkle':'heart-rain-heart';
+  particle.textContent=symbols[i%symbols.length];
+  particle.style.setProperty('--heart-x',(Math.random()*96)+'%');
+  particle.style.setProperty('--heart-size',(isSparkle?10+Math.random()*15:15+Math.random()*24)+'px');
+  particle.style.setProperty('--heart-duration',(2.4+Math.random()*1.8)+'s');
+  particle.style.setProperty('--heart-delay',(Math.random()*.85)+'s');
+  particle.style.setProperty('--heart-drift',((Math.random()-.5)*150)+'px');
+  particle.style.setProperty('--heart-rotate',((Math.random()-.5)*130)+'deg');
+  particle.addEventListener('animationend',()=>particle.remove(),{once:true});
+  layer.appendChild(particle);
  }
 }
 document.addEventListener('click',e=>{
- const trigger=e.target.closest('.heart-rain-trigger');
- if(trigger)showerHearts(trigger);
+ const trigger=e.target.closest('.heart-rain-trigger,.nikah-date-plaque,.event-date');
+ if(trigger)showerHearts(trigger.matches('.heart-rain-trigger')?trigger:(trigger.querySelector('.heart-rain-trigger')||trigger));
 });
 document.addEventListener('keydown',e=>{
  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.heart-rain-trigger')){
