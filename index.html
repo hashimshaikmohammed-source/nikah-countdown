@@ -655,8 +655,9 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 /* The Nikah plaque was inheriting pointer-events:none from the opening text group. */
 .app{position:relative!important;isolation:isolate}
 .nikah-date-plaque,.engaged-counter .event-date,.greeted-counter .event-date{
- pointer-events:auto!important;cursor:pointer!important;position:relative;z-index:12!important;
+ pointer-events:auto!important;cursor:pointer!important;z-index:12!important;
 }
+.engaged-counter .event-date,.greeted-counter .event-date{position:relative!important}
 .heart-rain-trigger{pointer-events:auto!important;cursor:pointer!important;position:relative;z-index:14!important;padding:0 5px;touch-action:manipulation}
 .heart-rain-layer{
  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
