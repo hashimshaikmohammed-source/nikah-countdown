@@ -682,6 +682,28 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
  100%{transform:translate3d(var(--heart-drift),110vh,0) rotate(var(--heart-rotate)) scale(1.12);opacity:0}
 }
 </style>
+<style id="slow-romantic-heart-rain">
+/* A gentle champagne-and-blush shower to complement the ivory/gold wedding artwork */
+.heart-rain-heart{
+ color:#e8a1a4!important;
+ text-shadow:0 0 4px #fff7e8,0 0 9px #f5d6c9,0 0 16px #d98b8d,0 2px 3px #6b4034!important;
+ animation-timing-function:cubic-bezier(.22,.61,.36,1)!important;
+}
+.heart-rain-sparkle{
+ color:#f6dfaa!important;
+ text-shadow:0 0 5px #fffdf2,0 0 10px #fff0c5,0 0 19px #e6bf78,0 0 27px #c9954e!important;
+}
+@keyframes heartRainFall{
+ 0%{transform:translate3d(0,-24px,0) rotate(-10deg) scale(.55);opacity:0}
+ 12%{opacity:.9}
+ 38%{transform:translate3d(calc(var(--heart-drift)*.28),34vh,0) rotate(12deg) scale(.95);opacity:.95}
+ 68%{transform:translate3d(calc(var(--heart-drift)*.72),72vh,0) rotate(-8deg) scale(1.02);opacity:.85}
+ 100%{transform:translate3d(var(--heart-drift),110vh,0) rotate(var(--heart-rotate)) scale(.9);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .heart-rain-heart{animation-duration:3s!important;animation-delay:0s!important}
+}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -803,17 +825,17 @@ function showerHearts(trigger){
   host.appendChild(layer);
  }
  const symbols=['♥','❤','💕','💗','♡','✨','✦','✧','💖','⋆'];
- for(let i=0;i<58;i++){
+ for(let i=0;i<42;i++){
   const particle=document.createElement('span');
   const isSparkle=[5,6,7,9].includes(i%symbols.length);
   particle.className=isSparkle?'heart-rain-heart heart-rain-sparkle':'heart-rain-heart';
   particle.textContent=symbols[i%symbols.length];
   particle.style.setProperty('--heart-x',(Math.random()*96)+'%');
-  particle.style.setProperty('--heart-size',(isSparkle?10+Math.random()*15:15+Math.random()*24)+'px');
-  particle.style.setProperty('--heart-duration',(2.4+Math.random()*1.8)+'s');
-  particle.style.setProperty('--heart-delay',(Math.random()*.85)+'s');
-  particle.style.setProperty('--heart-drift',((Math.random()-.5)*150)+'px');
-  particle.style.setProperty('--heart-rotate',((Math.random()-.5)*130)+'deg');
+  particle.style.setProperty('--heart-size',(isSparkle?9+Math.random()*12:13+Math.random()*19)+'px');
+  particle.style.setProperty('--heart-duration',(6.2+Math.random()*2.6)+'s');
+  particle.style.setProperty('--heart-delay',(Math.random()*1.7)+'s');
+  particle.style.setProperty('--heart-drift',((Math.random()-.5)*90)+'px');
+  particle.style.setProperty('--heart-rotate',((Math.random()-.5)*65)+'deg');
   particle.addEventListener('animationend',()=>particle.remove(),{once:true});
   layer.appendChild(particle);
  }
