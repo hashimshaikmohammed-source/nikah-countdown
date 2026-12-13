@@ -704,6 +704,28 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
  .heart-rain-heart{animation-duration:3s!important;animation-delay:0s!important}
 }
 </style>
+<style id="continuous-red-heart-rain">
+.heart-rain-layer{position:absolute!important;inset:0!important;overflow:hidden!important;pointer-events:none!important;z-index:30!important}
+.heart-rain-heart{
+ position:absolute!important;top:-42px!important;left:var(--heart-x)!important;
+ display:block!important;font-size:var(--heart-size)!important;line-height:1!important;
+ color:#e51d46!important;
+ -webkit-text-fill-color:#e51d46!important;
+ text-shadow:0 1px 2px #670b20,0 0 5px #ffb0bd,0 0 12px #ff365f,0 0 20px #d71945!important;
+ opacity:0;will-change:transform,opacity;
+ animation:heartRainFall var(--heart-duration) cubic-bezier(.22,.61,.36,1) 0s forwards!important;
+}
+.heart-rain-sparkle{
+ color:#f6d995!important;-webkit-text-fill-color:#f6d995!important;
+ text-shadow:0 0 5px #fff8dc,0 0 11px #f8d98d,0 0 20px #d99b43!important;
+}
+@keyframes heartRainFall{
+ 0%{transform:translate3d(0,-22px,0) rotate(-12deg) scale(.55);opacity:0}
+ 10%{opacity:.98}
+ 45%{transform:translate3d(calc(var(--heart-drift)*.48),48vh,0) rotate(12deg) scale(1);opacity:1}
+ 100%{transform:translate3d(var(--heart-drift),108vh,0) rotate(var(--heart-rotate)) scale(.92);opacity:0}
+}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -815,30 +837,50 @@ el('install').addEventListener('click',async()=>{if(!deferred)return;deferred.pr
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 
 function showerHearts(trigger){
- const host=trigger.closest('.app,.engaged-counter,.greeted-counter');
- if(!host)return;
- let layer=host.querySelector('.heart-rain-layer');
- if(!layer){
-  layer=document.createElement('div');
-  layer.className='heart-rain-layer';
-  layer.setAttribute('aria-hidden','true');
-  host.appendChild(layer);
- }
- const symbols=['♥','❤','💕','💗','♡','✨','✦','✧','💖','⋆'];
- for(let i=0;i<42;i++){
-  const particle=document.createElement('span');
-  const isSparkle=[5,6,7,9].includes(i%symbols.length);
-  particle.className=isSparkle?'heart-rain-heart heart-rain-sparkle':'heart-rain-heart';
-  particle.textContent=symbols[i%symbols.length];
-  particle.style.setProperty('--heart-x',(Math.random()*96)+'%');
-  particle.style.setProperty('--heart-size',(isSparkle?9+Math.random()*12:13+Math.random()*19)+'px');
-  particle.style.setProperty('--heart-duration',(6.2+Math.random()*2.6)+'s');
-  particle.style.setProperty('--heart-delay',(Math.random()*1.7)+'s');
-  particle.style.setProperty('--heart-drift',((Math.random()-.5)*90)+'px');
-  particle.style.setProperty('--heart-rotate',((Math.random()-.5)*65)+'deg');
-  particle.addEventListener('animationend',()=>particle.remove(),{once:true});
-  layer.appendChild(particle);
- }
+ const source=trigger.closest('.app,.engaged-counter,.greeted-counter');
+ if(!source)return;
+ const nikah=document.querySelector('.app');
+ const engaged=document.querySelector('.engaged-counter');
+ const greeted=document.querySelector('.greeted-counter');
+ // Nikah date: all three slides. Engaged date: Nikah + Engaged.
+ // First Greeted date: only its own slide.
+ const targets=source.classList.contains('app')?[nikah,engaged,greeted]:
+  source.classList.contains('engaged-counter')?[nikah,engaged]:[greeted];
+ targets.filter(Boolean).forEach(host=>{
+  let layer=host.querySelector('.heart-rain-layer');
+  if(!layer){
+   layer=document.createElement('div');
+   layer.className='heart-rain-layer';
+   layer.setAttribute('aria-hidden','true');
+   host.appendChild(layer);
+  }
+  // A new tap restarts a lively, continuous stream on the selected slide(s).
+  if(host._heartRainInterval)clearInterval(host._heartRainInterval);
+  if(host._heartRainStop)clearTimeout(host._heartRainStop);
+  layer.replaceChildren();
+  const drop=()=>{
+   for(let i=0;i<5;i++){
+    const particle=document.createElement('span');
+    const sparkle=Math.random()<.19;
+    particle.className=sparkle?'heart-rain-heart heart-rain-sparkle':'heart-rain-heart';
+    particle.textContent=sparkle?['✦','✧','⋆'][Math.floor(Math.random()*3)]:['♥','❤','♥','❤','💕'][Math.floor(Math.random()*5)];
+    particle.style.setProperty('--heart-x',(Math.random()*96)+'%');
+    particle.style.setProperty('--heart-size',(sparkle?9+Math.random()*9:16+Math.random()*17)+'px');
+    particle.style.setProperty('--heart-duration',(3.5+Math.random()*1.1)+'s');
+    particle.style.setProperty('--heart-drift',((Math.random()-.5)*85)+'px');
+    particle.style.setProperty('--heart-rotate',((Math.random()-.5)*55)+'deg');
+    particle.addEventListener('animationend',()=>particle.remove(),{once:true});
+    layer.appendChild(particle);
+   }
+  };
+  drop();
+  host._heartRainInterval=setInterval(drop,320);
+  host._heartRainStop=setTimeout(()=>{
+   clearInterval(host._heartRainInterval);
+   host._heartRainInterval=null;
+   host._heartRainStop=null;
+  },5200);
+ });
 }
 document.addEventListener('click',e=>{
  const trigger=e.target.closest('.heart-rain-trigger,.nikah-date-plaque,.event-date');
