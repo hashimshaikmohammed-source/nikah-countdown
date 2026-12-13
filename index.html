@@ -639,6 +639,37 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 
 
 
+<style id="shared-rose-petal-flow">
+/* One continuous petal stream overlays the whole page, so it carries on while scrolling between all three memories. */
+#shared-rose-petals{
+ position:fixed;inset:0;overflow:hidden;pointer-events:none;
+ z-index:40;contain:layout paint;
+}
+.rose-petal{
+ position:absolute;top:-34px;left:var(--petal-x);
+ width:var(--petal-w);height:var(--petal-h);
+ border-radius:92% 8% 82% 18%;
+ background:linear-gradient(145deg,#ffd1c9 0%,#ef8c91 24%,#c9364d 66%,#7d142d 100%);
+ box-shadow:inset 2px 1px 3px #ffe9df99,0 2px 5px #50102055,0 0 8px #e8798580;
+ opacity:0;
+ transform:rotate(var(--petal-rot));
+ animation:sharedPetalDrift var(--petal-time) linear forwards;
+ will-change:transform,opacity;
+}
+.rose-petal::after{
+ content:"";position:absolute;left:48%;top:12%;width:1px;height:72%;
+ background:linear-gradient(180deg,#ffe8d799,#7d142d33);
+ transform:rotate(-13deg);border-radius:50%;
+}
+@keyframes sharedPetalDrift{
+ 0%{transform:translate3d(0,-4vh,0) rotate(var(--petal-rot)) scale(.72);opacity:0}
+ 9%{opacity:.92}
+ 32%{transform:translate3d(var(--petal-drift-a),32vh,0) rotate(calc(var(--petal-rot) + 105deg)) scale(1);opacity:.88}
+ 66%{transform:translate3d(var(--petal-drift-b),68vh,0) rotate(calc(var(--petal-rot) + 245deg)) scale(.92);opacity:.78}
+ 100%{transform:translate3d(var(--petal-drift-c),112vh,0) rotate(calc(var(--petal-rot) + 390deg)) scale(.78);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){#shared-rose-petals{display:none!important}}
+</style>
 </head>
 <body>
 <main class="app" aria-label="Nikah countdown">
@@ -747,6 +778,33 @@ addSparkles(el('greeted-sparkles'));
 let deferred;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;el('install').hidden=false;});
 el('install').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;el('install').hidden=true;});
+
+/* A single page-wide rose-petal stream; it is not restarted at slide boundaries. */
+(function startSharedRosePetalFlow(){
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const layer=document.createElement('div');
+ layer.id='shared-rose-petals';
+ layer.setAttribute('aria-hidden','true');
+ document.body.appendChild(layer);
+ const createPetal=()=>{
+  if(!document.body.contains(layer))return;
+  const petal=document.createElement('span');
+  petal.className='rose-petal';
+  const rand=(min,max)=>min+Math.random()*(max-min);
+  petal.style.setProperty('--petal-x',rand(1,98)+'vw');
+  petal.style.setProperty('--petal-w',rand(9,17)+'px');
+  petal.style.setProperty('--petal-h',rand(15,25)+'px');
+  petal.style.setProperty('--petal-rot',rand(-65,65)+'deg');
+  petal.style.setProperty('--petal-time',rand(8.5,12.5)+'s');
+  petal.style.setProperty('--petal-drift-a',rand(-55,55)+'px');
+  petal.style.setProperty('--petal-drift-b',rand(-85,85)+'px');
+  petal.style.setProperty('--petal-drift-c',rand(-65,65)+'px');
+  petal.addEventListener('animationend',()=>petal.remove(),{once:true});
+  layer.appendChild(petal);
+ };
+ for(let i=0;i<9;i++)setTimeout(createPetal,i*360);
+ setInterval(createPetal,620);
+})();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 
 
