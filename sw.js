@@ -1,10 +1,10 @@
-const CACHE='nikah-back-view-v21';
+const CACHE='nikah-pwa-v22';
 const ASSETS=[
   './',
   './index.html',
   './manifest.json',
-  './manifest.webmanifest',
   './wedding-poster.jpg',
+  './engagement-greet-bg.webp',
   './icon-192.png',
   './icon-512.png'
 ];
@@ -28,13 +28,14 @@ self.addEventListener('activate',event=>{
 self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET') return;
 
-  // Always try the latest page first so removed interface elements do not
-  // remain visible from an older offline cache.
+  // Prefer the newest page, while keeping the last working version available offline.
   if(event.request.mode==='navigate'){
     event.respondWith(
       fetch(event.request).then(response=>{
-        const copy=response.clone();
-        caches.open(CACHE).then(cache=>cache.put('./index.html',copy));
+        if(response.ok){
+          const copy=response.clone();
+          caches.open(CACHE).then(cache=>cache.put('./index.html',copy));
+        }
         return response;
       }).catch(()=>caches.match('./index.html'))
     );
