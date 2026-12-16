@@ -698,6 +698,25 @@ body.greeting-locked>:not(#greeting-gate){visibility:hidden}
 #greeting-gate.dismiss{animation:gateFade .9s ease forwards}
 @keyframes gateFade{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.gate-flap,#greeting-gate.dismiss{transition:none;animation:none}}
+
+/* Eye-catching royal invitation treatment */
+#greeting-gate{background-image:radial-gradient(ellipse at 50% 42%,rgba(255,210,120,.18),transparent 48%),linear-gradient(180deg,rgba(12,5,3,.26),rgba(12,5,3,.64)),url('./engagement-greet-bg.webp')!important}
+.gate-inner{animation:gateArrival 1.1s cubic-bezier(.2,.8,.2,1) both}
+.gate-title{font-size:clamp(46px,12vw,68px)!important;letter-spacing:.01em;text-shadow:0 2px 3px #160b05,0 0 7px #fff2c9,0 0 16px #ffe6a6,0 0 32px #c58b43!important;animation:gateTitleGlow 2.4s ease-in-out infinite alternate}
+.gate-envelope{width:min(84vw,390px);height:clamp(210px,58vw,285px);animation:envelopeFloat 3.2s ease-in-out infinite}
+.gate-envelope-base{border:2px solid #fff0b9!important;box-shadow:inset 0 0 28px #fff0bd66,0 0 14px #ffe6a3,0 0 35px #d99b43aa!important}
+.gate-envelope-base:after{content:"✧  WITH LOVE  ✧";position:absolute;left:0;right:0;top:18%;text-align:center;color:#ffe7a0;font:12px Georgia,serif;letter-spacing:.22em;text-shadow:0 0 8px #fff0bd}
+.gate-flap{filter:drop-shadow(0 0 7px #ffe6a3);box-shadow:inset 0 0 22px #fff0bd66}
+.gate-seal{width:72px;height:72px;font-size:31px;box-shadow:0 0 12px #fff6d9,0 0 28px #ffd36e,0 0 48px #d99b43!important;animation:sealPulse 1.8s ease-in-out infinite alternate}
+.gate-prompt{font-size:clamp(16px,4.5vw,19px);line-height:1.5}
+.gate-input{border:1.5px solid #ffe6a3!important;box-shadow:0 0 10px #d99b4377,inset 0 0 12px #e6bd7022!important;transition:box-shadow .25s,border-color .25s}
+.gate-input:focus{border-color:#fff6d9!important;box-shadow:0 0 0 3px #f5d38b33,0 0 22px #ffe6a3!important}
+.gate-submit{box-shadow:0 0 12px #e6bd70aa,0 0 24px #d99b4366!important}
+@keyframes gateArrival{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gateTitleGlow{from{filter:drop-shadow(0 0 4px #d99b43)}to{filter:drop-shadow(0 0 15px #fff0bd)}}
+@keyframes envelopeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes sealPulse{from{filter:brightness(1);transform:translate(-50%,-50%) scale(1)}to{filter:brightness(1.2);transform:translate(-50%,-50%) scale(1.07)}}
+.gate-envelope.open{animation:none}
 </style>
 </head>
 <body class="greeting-locked">
@@ -865,14 +884,12 @@ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWork
  const error=document.getElementById('gate-error');
  if(!gate||!form||!input||!envelope)return;
  document.body.classList.add('greeting-locked');
+ let opened=false;
  input.focus({preventScroll:true});
- form.addEventListener('submit',function(event){
-  event.preventDefault();
-  const answer=input.value.trim().toLocaleLowerCase().replace(/\\s+/g,'');
-  if(answer!=='walaikumasalam'){
-   error.textContent='That reply is not quite right. Please try again.';
-   input.focus();return;
-  }
+ function normalize(value){return value.trim().toLowerCase().replace(/\\s+/g,'');}
+ function unlock(){
+  if(opened)return;
+  opened=true;
   error.textContent='';
   envelope.classList.add('open');
   form.querySelector('button').disabled=true;
@@ -882,6 +899,17 @@ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWork
    document.body.classList.remove('greeting-locked');
    setTimeout(function(){gate.remove()},950);
   },1450);
+ }
+ function checkAnswer(){
+  if(normalize(input.value)==='walaikumasalam')unlock();
+  else if(input.value.length)error.textContent='';
+ }
+ input.addEventListener('input',checkAnswer);
+ input.addEventListener('change',checkAnswer);
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  if(normalize(input.value)==='walaikumasalam')unlock();
+  else{error.textContent='Please enter Walaikumasalam to open the greeting.';input.focus();}
  });
 })();
 </script>
