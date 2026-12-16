@@ -699,6 +699,17 @@ body.greeting-locked>:not(#greeting-gate){visibility:hidden}
 @keyframes gateFade{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.gate-flap,#greeting-gate.dismiss{transition:none;animation:none}}
 
+/* Keep the entire original photo visible on the greeting screen (no crop/zoom) */
+#greeting-gate{
+  background-color:#160b06!important;
+  background-size:auto,auto,contain!important;
+  background-position:center center!important;
+  background-repeat:no-repeat!important;
+}
+@media(max-aspect-ratio:3/4){
+  #greeting-gate{background-size:auto,auto,100% auto!important}
+}
+
 /* Eye-catching royal invitation treatment */
 #greeting-gate{background-image:radial-gradient(ellipse at 50% 42%,rgba(255,210,120,.18),transparent 48%),linear-gradient(180deg,rgba(12,5,3,.26),rgba(12,5,3,.64)),url('./engagement-greet-bg.webp')!important;background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important}
 .gate-inner{animation:gateArrival 1.1s cubic-bezier(.2,.8,.2,1) both}
