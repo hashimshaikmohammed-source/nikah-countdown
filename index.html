@@ -670,8 +670,54 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 }
 @media(prefers-reduced-motion:reduce){#shared-rose-petals{display:none!important}}
 </style>
+
+<style id="salaam-envelope-gate">
+body.greeting-locked{overflow:hidden}
+body.greeting-locked>:not(#greeting-gate){visibility:hidden}
+#greeting-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(180deg,rgba(18,9,5,.42),rgba(18,9,5,.68)),url('./engagement-greet-bg.webp') center/cover no-repeat;color:#f8dda4}
+.gate-inner{width:min(92vw,460px);text-align:center}
+.gate-title{font:clamp(38px,10vw,58px) 'Great Vibes',cursive;color:#f6d69a;text-shadow:0 2px 3px #160b05,0 0 10px #ffe6a6,0 0 22px #c58b43;margin:0 0 22px}
+.gate-envelope{height:clamp(205px,58vw,275px);position:relative;perspective:1000px;filter:drop-shadow(0 16px 22px #000b);margin:0 auto 22px}
+.gate-envelope-base{position:absolute;inset:13% 0 0;border:2px solid #e4bd72;border-radius:8px;background:linear-gradient(145deg,#6d391c,#28150d 55%,#9b632b);box-shadow:inset 0 0 25px #f5d38b55,0 0 22px #e4b96d88}
+.gate-envelope-base:before{content:"";position:absolute;inset:0;background:linear-gradient(35deg,transparent 49.5%,#e8c27a 50%,transparent 50.7%),linear-gradient(-35deg,transparent 49.5%,#e8c27a 50%,transparent 50.7%);opacity:.8}
+.gate-flap{position:absolute;top:13%;bottom:0;width:51%;z-index:3;border:2px solid #f0d08a;transition:transform 1.35s cubic-bezier(.2,.75,.2,1),opacity 1s;backface-visibility:hidden}
+.gate-flap.left{left:0;clip-path:polygon(0 0,100% 50%,0 100%);background:linear-gradient(110deg,#e6c17e,#9b632b 70%,#f6dfaa);transform-origin:left center}
+.gate-flap.right{right:0;clip-path:polygon(100% 0,0 50%,100% 100%);background:linear-gradient(250deg,#e6c17e,#9b632b 70%,#f6dfaa);transform-origin:right center}
+.gate-envelope.open .gate-flap.left{transform:translateX(-105%) rotateY(-22deg);opacity:.12}
+.gate-envelope.open .gate-flap.right{transform:translateX(105%) rotateY(22deg);opacity:.12}
+.gate-seal{position:absolute;z-index:4;left:50%;top:56%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 25%,#fff0bd,#d49a3d 48%,#744313);border:2px solid #ffe6a3;color:#7a1b24;font-size:27px;box-shadow:0 0 12px #ffe3a0,0 0 27px #d99b43;transition:opacity .5s,transform .5s}
+.gate-envelope.open .gate-seal{opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.gate-prompt{font:italic 19px Georgia,serif;color:#fff0ce;text-shadow:0 2px 5px #000;margin:0 0 15px}
+.gate-form{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.gate-input{width:min(100%,280px);padding:14px 16px;border:1px solid #e6c17e;border-radius:28px;background:#1b100de8;color:#fff1d0;font:16px Georgia,serif;outline:none;box-shadow:0 0 12px #d99b4366}
+.gate-input::placeholder{color:#d8bd91}
+.gate-submit{padding:13px 21px;border:1px solid #fff0bd;border-radius:28px;background:linear-gradient(180deg,#ffe8ac,#bd8432);color:#2c190b;font-weight:bold;box-shadow:0 0 16px #e6bd70aa;cursor:pointer}
+.gate-error{min-height:22px;margin:12px 0 0;color:#ffd0c8;font:14px Georgia,serif;text-shadow:0 1px 4px #000}
+.gate-opening-light{position:absolute;inset:0;border-radius:10px;opacity:0;pointer-events:none;background:radial-gradient(ellipse at center,#fff7d6 0%,#f3c66d66 27%,transparent 68%);transition:opacity 1.2s;z-index:2}
+.gate-envelope.open .gate-opening-light{opacity:1}
+#greeting-gate.dismiss{animation:gateFade .9s ease forwards}
+@keyframes gateFade{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.gate-flap,#greeting-gate.dismiss{transition:none;animation:none}}
+</style>
 </head>
-<body>
+<body class="greeting-locked">
+
+<div id="greeting-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+ <div class="gate-inner">
+  <h1 class="gate-title" id="gate-title">Assalamualaikum</h1>
+  <div class="gate-envelope" id="gate-envelope" aria-hidden="true">
+   <div class="gate-envelope-base"></div><div class="gate-opening-light"></div>
+   <div class="gate-flap left"></div><div class="gate-flap right"></div>
+   <div class="gate-seal">✦</div>
+  </div>
+  <p class="gate-prompt">To open this greeting, reply with Walaikumasalam</p>
+  <form class="gate-form" id="gate-form">
+   <input class="gate-input" id="gate-answer" type="text" autocomplete="off" placeholder="Type your reply…" aria-label="Your reply" required>
+   <button class="gate-submit" type="submit">Reply</button>
+  </form>
+  <p class="gate-error" id="gate-error" aria-live="polite"></p>
+ </div>
+</div>
 <main class="app" aria-label="Nikah countdown">
 <div class="sparkle-layer" id="sparkles" aria-hidden="true"></div>
 <img class="poster" src="wedding-poster.jpg" alt="Muslim bride and groom seen only from behind at a wedding, in ivory and gold outfits">
@@ -808,5 +854,35 @@ el('install').addEventListener('click',async()=>{if(!deferred)return;deferred.pr
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
 
 
+</script>
+
+<script id="salaam-envelope-interaction">
+(function(){
+ const gate=document.getElementById('greeting-gate');
+ const form=document.getElementById('gate-form');
+ const input=document.getElementById('gate-answer');
+ const envelope=document.getElementById('gate-envelope');
+ const error=document.getElementById('gate-error');
+ if(!gate||!form||!input||!envelope)return;
+ document.body.classList.add('greeting-locked');
+ input.focus({preventScroll:true});
+ form.addEventListener('submit',function(event){
+  event.preventDefault();
+  const answer=input.value.trim().toLocaleLowerCase().replace(/\\s+/g,'');
+  if(answer!=='walaikumasalam'){
+   error.textContent='That reply is not quite right. Please try again.';
+   input.focus();return;
+  }
+  error.textContent='';
+  envelope.classList.add('open');
+  form.querySelector('button').disabled=true;
+  input.disabled=true;
+  setTimeout(function(){
+   gate.classList.add('dismiss');
+   document.body.classList.remove('greeting-locked');
+   setTimeout(function(){gate.remove()},950);
+  },1450);
+ });
+})();
 </script>
 </body></html>
