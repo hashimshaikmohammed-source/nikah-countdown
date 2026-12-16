@@ -723,7 +723,7 @@ body.greeting-locked>:not(#greeting-gate){visibility:hidden}
  text-shadow:0 2px 4px #160b05,0 0 5px #fff,0 0 13px #ffe6a6,0 0 27px #e2aa4e,0 0 48px #c58b43!important;
  animation:gateTitleGlow 1.8s ease-in-out infinite alternate,greetingTitleRise 1.2s ease-out both;
 }
-#greeting-gate.dismiss{animation:greetingWipeUp 1.15s cubic-bezier(.72,0,.22,1) forwards!important}
+#greeting-gate.dismiss{animation:greetingWipeUp 1.8s cubic-bezier(.45,.05,.35,1) forwards!important}
 .gold-dust-layer{position:fixed;inset:0;z-index:10001;overflow:hidden;pointer-events:none}
 .gold-dust{
  position:absolute;top:-24px;left:var(--x);width:var(--size);height:var(--size);
@@ -735,7 +735,7 @@ body.greeting-locked>:not(#greeting-gate){visibility:hidden}
 @keyframes greetingGlitter{0%{transform:translate3d(0,-2%,0)}100%{transform:translate3d(-5%,5%,0)}}
 @keyframes greetingShimmer{0%,15%{background-position:150% 0}75%,100%{background-position:-150% 0}}
 @keyframes greetingTitleRise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes greetingWipeUp{0%{transform:translateY(0);clip-path:inset(0 0 0 0);opacity:1}65%{opacity:1}100%{transform:translateY(-105%);clip-path:inset(0 0 100% 0);opacity:0}}
+@keyframes greetingWipeUp{0%{transform:translateY(0);clip-path:inset(0 0 0 0);opacity:1}100%{transform:translateY(-105%);clip-path:inset(0 0 100% 0);opacity:0}}
 @keyframes goldDustFall{
  0%{transform:translate3d(0,-10px,0) scale(.55);opacity:0}
  10%{opacity:.95}
@@ -953,7 +953,7 @@ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWork
   document.body.appendChild(dust);
   gate.classList.add('dismiss');
   document.body.classList.remove('greeting-locked');
-  setTimeout(function(){if(gate.isConnected)gate.remove()},1200);
+  setTimeout(function(){if(gate.isConnected)gate.remove()},1850);
   setTimeout(function(){if(dust.isConnected)dust.remove()},6000);
  }
  gate.addEventListener('click',unlock);
