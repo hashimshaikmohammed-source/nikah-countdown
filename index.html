@@ -699,6 +699,54 @@ body.greeting-locked>:not(#greeting-gate){visibility:hidden}
 @keyframes gateFade{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.gate-flap,#greeting-gate.dismiss{transition:none;animation:none}}
 
+/* Royal glitter greeting and upward reveal with falling gold dust */
+#greeting-gate{isolation:isolate;overflow:hidden;transition:none}
+#greeting-gate:before{
+ content:"";position:absolute;inset:-35%;z-index:0;pointer-events:none;opacity:.72;
+ background-image:
+ radial-gradient(circle,#fff4c7 0 1px,transparent 1.8px),
+ radial-gradient(circle,#e8bd62 0 1.2px,transparent 2px),
+ radial-gradient(circle,#fff 0 .8px,transparent 1.7px),
+ radial-gradient(circle,#d99b43 0 1px,transparent 2px);
+ background-size:83px 91px,117px 123px,57px 69px,149px 137px;
+ background-position:0 0,31px 47px,18px 29px,73px 12px;
+ animation:greetingGlitter 7s linear infinite;
+}
+#greeting-gate:after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:linear-gradient(115deg,transparent 20%,rgba(255,239,190,.08) 42%,rgba(255,248,220,.32) 50%,rgba(255,218,140,.08) 56%,transparent 78%);
+ background-size:230% 100%;animation:greetingShimmer 4.8s ease-in-out infinite;
+}
+#greeting-gate .gate-inner{position:relative;z-index:1}
+#greeting-gate .gate-title{
+ color:#ffe7a3!important;
+ text-shadow:0 2px 4px #160b05,0 0 5px #fff,0 0 13px #ffe6a6,0 0 27px #e2aa4e,0 0 48px #c58b43!important;
+ animation:gateTitleGlow 1.8s ease-in-out infinite alternate,greetingTitleRise 1.2s ease-out both;
+}
+#greeting-gate.dismiss{animation:greetingWipeUp 1.15s cubic-bezier(.72,0,.22,1) forwards!important}
+.gold-dust-layer{position:fixed;inset:0;z-index:10001;overflow:hidden;pointer-events:none}
+.gold-dust{
+ position:absolute;top:-24px;left:var(--x);width:var(--size);height:var(--size);
+ border-radius:50%;opacity:0;
+ background:radial-gradient(circle,#fff9d9 0%,#ffd66e 35%,#c88725 72%,transparent 100%);
+ box-shadow:0 0 5px 1px #f6cf72,0 0 12px #e6b64d;
+ animation:goldDustFall var(--duration) var(--delay) ease-in forwards;
+}
+@keyframes greetingGlitter{0%{transform:translate3d(0,-2%,0)}100%{transform:translate3d(-5%,5%,0)}}
+@keyframes greetingShimmer{0%,15%{background-position:150% 0}75%,100%{background-position:-150% 0}}
+@keyframes greetingTitleRise{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes greetingWipeUp{0%{transform:translateY(0);clip-path:inset(0 0 0 0);opacity:1}65%{opacity:1}100%{transform:translateY(-105%);clip-path:inset(0 0 100% 0);opacity:0}}
+@keyframes goldDustFall{
+ 0%{transform:translate3d(0,-10px,0) scale(.55);opacity:0}
+ 10%{opacity:.95}
+ 75%{opacity:.85}
+ 100%{transform:translate3d(var(--drift),110vh,0) scale(.15);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #greeting-gate:before,#greeting-gate:after,#greeting-gate .gate-title{animation:none!important}
+ #greeting-gate.dismiss{animation:gateFade .5s ease forwards!important}
+}
+
 /* Simple greeting screen: no envelope or reply controls */
 #greeting-gate{cursor:pointer}
 #greeting-gate .gate-inner{width:min(92vw,900px)}
@@ -889,9 +937,24 @@ if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWork
  function unlock(){
   if(opened)return;
   opened=true;
+  const dust=document.createElement('div');
+  dust.className='gold-dust-layer';
+  dust.setAttribute('aria-hidden','true');
+  for(let i=0;i<95;i++){
+   const particle=document.createElement('i');
+   particle.className='gold-dust';
+   particle.style.setProperty('--x',Math.random()*100+'vw');
+   particle.style.setProperty('--size',(2+Math.random()*5)+'px');
+   particle.style.setProperty('--duration',(2.2+Math.random()*2.8)+'s');
+   particle.style.setProperty('--delay',(Math.random()*.9)+'s');
+   particle.style.setProperty('--drift',(-55+Math.random()*110)+'px');
+   dust.appendChild(particle);
+  }
+  document.body.appendChild(dust);
   gate.classList.add('dismiss');
   document.body.classList.remove('greeting-locked');
-  setTimeout(function(){if(gate.isConnected)gate.remove()},950);
+  setTimeout(function(){if(gate.isConnected)gate.remove()},1200);
+  setTimeout(function(){if(dust.isConnected)dust.remove()},6000);
  }
  gate.addEventListener('click',unlock);
  gate.addEventListener('keydown',function(event){
