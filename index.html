@@ -674,7 +674,7 @@ body{background-image:radial-gradient(ellipse at 50% 0%,rgba(255,229,184,.22),tr
 <style id="salaam-envelope-gate">
 body.greeting-locked{overflow:hidden}
 body.greeting-locked>:not(#greeting-gate){visibility:hidden}
-#greeting-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(180deg,rgba(18,9,5,.42),rgba(18,9,5,.68)),url('./engagement-greet-bg.webp') center/cover no-repeat;color:#f8dda4}
+#greeting-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:22px;background:linear-gradient(180deg,rgba(18,9,5,.42),rgba(18,9,5,.68)),url('./engagement-greet-bg.webp') center center/100% 100% no-repeat;color:#f8dda4}
 .gate-inner{width:min(92vw,460px);text-align:center}
 .gate-title{font:clamp(38px,10vw,58px) 'Great Vibes',cursive;color:#f6d69a;text-shadow:0 2px 3px #160b05,0 0 10px #ffe6a6,0 0 22px #c58b43;margin:0 0 22px}
 .gate-envelope{height:clamp(205px,58vw,275px);position:relative;perspective:1000px;filter:drop-shadow(0 16px 22px #000b);margin:0 auto 22px}
@@ -700,7 +700,7 @@ body.greeting-locked>:not(#greeting-gate){visibility:hidden}
 @media(prefers-reduced-motion:reduce){.gate-flap,#greeting-gate.dismiss{transition:none;animation:none}}
 
 /* Eye-catching royal invitation treatment */
-#greeting-gate{background-image:radial-gradient(ellipse at 50% 42%,rgba(255,210,120,.18),transparent 48%),linear-gradient(180deg,rgba(12,5,3,.26),rgba(12,5,3,.64)),url('./engagement-greet-bg.webp')!important}
+#greeting-gate{background-image:radial-gradient(ellipse at 50% 42%,rgba(255,210,120,.18),transparent 48%),linear-gradient(180deg,rgba(12,5,3,.26),rgba(12,5,3,.64)),url('./engagement-greet-bg.webp')!important;background-size:100% 100%!important;background-position:center center!important;background-repeat:no-repeat!important}
 .gate-inner{animation:gateArrival 1.1s cubic-bezier(.2,.8,.2,1) both}
 .gate-title{font-size:clamp(46px,12vw,68px)!important;letter-spacing:.01em;text-shadow:0 2px 3px #160b05,0 0 7px #fff2c9,0 0 16px #ffe6a6,0 0 32px #c58b43!important;animation:gateTitleGlow 2.4s ease-in-out infinite alternate}
 .gate-envelope{width:min(84vw,390px);height:clamp(210px,58vw,285px);animation:envelopeFloat 3.2s ease-in-out infinite}
